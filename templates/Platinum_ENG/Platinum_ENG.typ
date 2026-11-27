@@ -10,6 +10,7 @@
 #import "sections/scfa-producers/scfa-producers.typ": scfa-producers
 #import "sections/inflammatory-microbiome/inflammatory-microbiome.typ": inflammatory-microbiome
 #import "sections/fifty-abundant-species/fifty-abundant-species.typ": fifty-abundant-species
+#import "sections/percentile-rankings/percentile-rankings.typ": percentile-rankings
 #import "sections/appendix/appendix.typ": appendix
 #import "sections/back-cover/back-cover.typ": back-cover
 
@@ -19,7 +20,7 @@
 
 #let production = sys.inputs.at("production", default: false)
 #let report = if production { json(sys.inputs.at("input_json")) } else {
-  json("reference/MEXAN3377_platinum_report.json")
+  json("reference/MEJAM2490_platinum_report.json")
 }
 #{
   report.sample_collected_date = to-date(report.sample_collected_date)
@@ -46,6 +47,7 @@
   scfa-producers,
   inflammatory-microbiome,
   fifty-abundant-species,
+  // percentile-rankings,
   appendix,
   back-cover,
 )

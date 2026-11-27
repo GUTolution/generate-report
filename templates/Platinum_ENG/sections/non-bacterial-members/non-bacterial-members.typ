@@ -6,10 +6,13 @@
   background: standard-page-background(
     section-header: [Non-Bacterial Members],
   ),
+  margin: (bottom: 1.2cm, top: 2.7cm),
   footer: text(
     size: 8pt,
   )[\*Retesting timelines may vary depending on intervention type, clinical presentation, and individual response. Times for reference only],
 )[
+  #set par(spacing: 1em)
+  #text(8pt)[※ _As the NGS pipeline has limitations in non-bacterial readings, the readings for this part may contain background noise. Practitioners are advised to use this page as a reference, and further diagnostic testing is required to confirm the result._]
   #set par(spacing: 0em)
 
   #platinum-table(
@@ -22,7 +25,7 @@
       align(left)[Parasitic Pathogens],
       [Result],
       [Reference],
-      align(left)[Role / Gut & Gost Function / Impact],
+      align(left)[Role / Gut & Host Function / Impact],
       [Re-test Interval\*],
     ),
     ..for (parasite, impact) in report.non_bacterial_members.parasites.zip(impacts.parasitic_pathogens) {
@@ -45,7 +48,7 @@
       align(left)[Viral Pathogens],
       [Result],
       [Reference],
-      align(left)[Role / Gut & Gost Function / Impact],
+      align(left)[Role / Gut & Host Function / Impact],
       [Re-test Interval\*],
     ),
     ..for (virus, impact) in report.non_bacterial_members.virus.zip(impacts.viral_pathogens) {
@@ -68,7 +71,7 @@
       align(left)[Fungi/Yeast],
       [Result],
       [Reference],
-      align(left)[Role / Gut & Gost Function / Impact],
+      align(left)[Role / Gut & Host Function / Impact],
       [Re-test Interval\*],
     ),
     ..for (fungi, impact) in report.non_bacterial_members.fungi.zip(impacts.fungi) {
@@ -90,7 +93,7 @@
       pad(0.3em, align(left)[Protozoa & Worms]), // Hack: maintain visual balance by adding extra padding to header
       [Result],
       [Reference],
-      align(left)[Role / Gut & Gost Function / Impact],
+      align(left)[Role / Gut & Host Function / Impact],
       [Re-test Interval\*],
     ),
     ..for (protozoa, impact) in report.non_bacterial_members.protozoa.zip(impacts.protozoa_worms) {

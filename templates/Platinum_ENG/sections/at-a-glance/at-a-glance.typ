@@ -163,7 +163,7 @@
       #place(start + horizon, text-box[Lower Deviation])
       #place(center + horizon, text-box[Acceptable Range])
       #place(end + horizon, text-box[Upper Deviation])
-    ] // TODO:
+    ]
     box(width: 100%, align(left, text(
       size: 7pt,
     )[\*Balance reflects distribution across microbial species and may differ from phyla-level patterns shown above]))

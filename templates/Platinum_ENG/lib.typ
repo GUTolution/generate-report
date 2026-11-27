@@ -79,6 +79,17 @@
   })
 }
 
+#let simple-columns(align-center: true, row-gutter: 0.5em, ..rows) = table(
+  columns: 2,
+  stroke: none,
+  inset: 0em,
+  gutter: 0.5em,
+  row-gutter: row-gutter,
+  ..for (i, content) in rows.pos().enumerate() {
+    (align(if calc.rem(i, 2) == 0 and align-center { right } else { left } + bottom, content),)
+  },
+)
+
 #let page-style = {
   let f(it) = {
     set page(

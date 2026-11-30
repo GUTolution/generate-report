@@ -47,7 +47,6 @@
   scfa-producers,
   inflammatory-microbiome,
   fifty-abundant-species,
-  // percentile-rankings,
   appendix,
   back-cover,
 )

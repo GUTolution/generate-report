@@ -6,10 +6,13 @@
   background: standard-page-background(
     section-header: [Non-Bacterial Members],
   ),
+  margin: (bottom: 1.2cm, top: 2.7cm),
   footer: text(
     size: 8pt,
   )[\*Retesting timelines may vary depending on intervention type, clinical presentation, and individual response. Times for reference only],
 )[
+  #set par(spacing: 1em)
+  #text(8pt)[※ _As the NGS pipeline has limitations in non-bacterial readings, the readings for this part may contain background noise. Practitioners are advised to use this page as a reference, and further diagnostic testing is required to confirm the result._]
   #set par(spacing: 0em)
 
   #platinum-table(
@@ -22,16 +25,16 @@
       align(left)[Parasitic Pathogens],
       [Result],
       [Reference],
-      align(left)[Role / Gut & Gost Function / Impact],
+      align(left)[Role / Gut & Host Function / Impact],
       [Re-test Interval\*],
     ),
     ..for (parasite, impact) in report.non_bacterial_members.parasites.zip(impacts.parasitic_pathogens) {
       (
         [_#parasite.name _],
-        text(fill: detected-to-color(parasite.result.detected))[*#numfmt(parasite.result.value)*],
+        text(fill: rank-to-color(parasite.result.rank))[*#numfmt(parasite.result.value)*],
         rangefmt(parasite.logic_operator),
         impact,
-        detected-to-retest-interval(parasite.result.detected),
+        rank-to-retest-interval(parasite.result.rank),
       )
     },
   )
@@ -45,7 +48,7 @@
       align(left)[Viral Pathogens],
       [Result],
       [Reference],
-      align(left)[Role / Gut & Gost Function / Impact],
+      align(left)[Role / Gut & Host Function / Impact],
       [Re-test Interval\*],
     ),
     ..for (virus, impact) in report.non_bacterial_members.virus.zip(impacts.viral_pathogens) {
@@ -68,7 +71,7 @@
       align(left)[Fungi/Yeast],
       [Result],
       [Reference],
-      align(left)[Role / Gut & Gost Function / Impact],
+      align(left)[Role / Gut & Host Function / Impact],
       [Re-test Interval\*],
     ),
     ..for (fungi, impact) in report.non_bacterial_members.fungi.zip(impacts.fungi) {
@@ -87,19 +90,19 @@
     inset: (x: 0.7em, y: 0.75em),
     small-font-cols: (3,),
     table.header(
-      pad(0.3em, align(left)[Protozoa & Worms]), // Hack: maintain visual balance by adding extra padding to header
+      align(left)[Protozoa & Worms],
       [Result],
       [Reference],
-      align(left)[Role / Gut & Gost Function / Impact],
+      align(left)[Role / Gut & Host Function / Impact],
       [Re-test Interval\*],
     ),
     ..for (protozoa, impact) in report.non_bacterial_members.protozoa.zip(impacts.protozoa_worms) {
       (
         [_#protozoa.name _],
-        text(fill: detected-to-color(protozoa.result.detected))[*#numfmt(protozoa.result.value)*],
+        text(fill: rank-to-color(protozoa.result.rank))[*#numfmt(protozoa.result.value)*],
         rangefmt(protozoa.logic_operator),
         text(size: 7pt, [#impact]),
-        detected-to-retest-interval(protozoa.result.detected),
+        rank-to-retest-interval(protozoa.result.rank),
       )
     },
   )

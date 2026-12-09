@@ -1,208 +1,154 @@
 // Prevent console window in addition to Slint window in Windows release builds when, e.g., starting the app via file manager. Ignored on other platforms.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use std::{
-    error::Error,
-    fmt::Display,
-    fs::OpenOptions,
-    io::{BufReader, BufWriter, Read, Write},
-    path::PathBuf,
-    sync::{Arc, Mutex},
-    thread,
-    time::Duration,
-};
+mod deliverable;
+mod deliverables;
+mod product;
+mod products;
+mod utils;
 
-use derive_typst_intoval::{IntoDict, IntoValue};
-use include_dir::{Dir, include_dir};
-use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
+use std::{path::PathBuf, thread, time::Duration};
+
 use rfd::AsyncFileDialog;
 use slint::{Model, ModelRc, SharedString, VecModel, spawn_local};
-use typst::{
-    diag::SourceDiagnostic,
-    ecow::EcoVec,
-    foundations::{Bytes, Dict, IntoValue},
+use tokio::sync::oneshot;
+
+use crate::{
+    product::Product,
+    products::{gleneagles::Gleneagles, hkezc::Hkezc, platinum::Platinum},
+    utils::{Lang, sample_id_from_input_json_path, templates},
 };
-use typst_as_lib::{TypstEngine, TypstTemplateMainFile};
-
-static TEMPLATES: Dir = include_dir!("$CARGO_MANIFEST_DIR/templates/");
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-struct StringError(String);
-impl Display for StringError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.0)
-    }
-}
-impl Error for StringError {}
-
-#[derive(Debug, Clone, IntoDict)]
-struct TemplateInput {
-    input_json: Bytes,
-    production: bool,
-    args: Dict,
-}
-
-#[derive(Debug, Clone, IntoValue, IntoDict)]
-struct GleneaglesTemplateArgs {
-    show_gleneagles_logo: bool,
-}
-
-#[derive(Debug, Clone, IntoValue, IntoDict)]
-struct PlatinumTemplateArgs {}
-
-#[derive(Debug, Clone, IntoValue, IntoDict)]
-struct HkezcTemplateArgs {}
-
-#[derive(Debug, Clone, Hash, PartialEq)]
-struct TypstPdfGenerationError(EcoVec<SourceDiagnostic>);
-impl Display for TypstPdfGenerationError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self.0)
-    }
-}
-impl Error for TypstPdfGenerationError {}
 
 slint::include_modules!();
 
-fn templates() -> &'static [&'static str] {
-    &[
-        "Gleneagles_ENG",
-        "Gleneagles_ENG (white label)",
-        "Gleneagles_CN",
-        "Gleneagles_CN (white label)",
-        "Platinum_ENG",
-        "HKEZC_CN",
-    ]
-}
-
-type Engine = Arc<TypstEngine<TypstTemplateMainFile>>;
-thread_local! {
-    static ENGINES: [Engine; 4] = [
-        build_engine("Gleneagles_ENG").expect("Failed to build Gleneagles_ENG engine"),
-        build_engine("Gleneagles_CN").expect("Failed to build Gleneagles_CN engine"),
-        build_engine("Platinum_ENG").expect("Failed to build Platinum_ENG engine"),
-        build_engine("HKEZC_CN").expect("Failed to build HKEZC_CN engine")
-    ];
-}
-
-fn build_engine(name: impl AsRef<str>) -> anyhow::Result<Engine> {
-    let name = name.as_ref();
-    let template_dir = TEMPLATES.get_dir(name).unwrap();
-    let fonts = template_dir
-        .find(&format!("{name}/**/*.ttf"))?
-        .chain(template_dir.find(&format!("{name}/**/*.ttc"))?);
-    let source_files = template_dir.find(&format!("{name}/**/*.typ"))?;
-    let other_files = template_dir
-        .find(&format!("{name}/**/*.png"))?
-        .chain(template_dir.find(&format!("{name}/**/*.jpg"))?)
-        .chain(template_dir.find(&format!("{name}/**/*.json"))?)
-        .chain(template_dir.find(&format!("{name}/**/*.svg"))?)
-        .chain(template_dir.find(&format!("{name}/**/*.yml"))?)
-        .chain(template_dir.find(&format!("{name}/**/*.yaml"))?);
-    Ok(Arc::new(
-        TypstEngine::builder()
-            .main_file(
-                template_dir
-                    .get_file(format!("{name}/{name}.typ"))
-                    .unwrap()
-                    .contents_utf8()
-                    .unwrap(),
-            )
-            .with_static_source_file_resolver(source_files.map(|src| {
-                (
-                    {
-                        let mut p = src.path().components();
-                        p.next();
-                        p
-                    }
-                    .as_path()
-                    .to_str()
-                    .unwrap(),
-                    src.as_file().unwrap().contents_utf8().unwrap(),
-                )
-            }))
-            .with_static_file_resolver(other_files.map(|src| {
-                (
-                    {
-                        let mut p = src.path().components();
-                        p.next();
-                        p
-                    }
-                    .as_path()
-                    .to_str()
-                    .unwrap(),
-                    src.as_file().unwrap().contents(),
-                )
-            }))
-            .with_package_file_resolver()
-            .fonts(fonts.map(|font| font.as_file().unwrap().contents()))
-            .build(),
-    ))
-}
-
-fn compile(
-    input: &String,
-    selected_template: Engine,
-    args: Dict,
-    template_display_name: impl AsRef<str>,
-) -> anyhow::Result<()> {
-    let selected_template = selected_template.as_ref();
-    let template_display_name = template_display_name.as_ref();
-    println!("Reading input json from: {input}");
-    let mut reader = BufReader::new(OpenOptions::new().read(true).open(input)?);
-    let mut input_json = Vec::new();
-    reader.read_to_end(&mut input_json)?;
-    let input_json = Bytes::new(input_json);
-    let template_input = TemplateInput {
-        input_json,
-        args,
-        production: true,
-    };
-    // println!("Compiling template: {template_display_name} ({selected_template})");
-    match selected_template
-        .compile_with_input(template_input.into_dict())
-        .output
-    {
-        Ok(doc) => {
-            print!("Successfully compiled input {input}. ");
-            match typst_pdf::pdf(&doc, &Default::default()) {
-                Ok(pdf) => {
-                    let input_pathbuf = PathBuf::from(input);
-                    let sample_id = input_pathbuf
-                        .file_name()
-                        .unwrap()
-                        .to_str()
-                        .unwrap()
-                        .split("_")
-                        .nth(0)
-                        .unwrap();
-                    let output_pathbuf = PathBuf::from(input);
-                    let output_filename = format!("{sample_id}_{template_display_name}.pdf");
-                    let output_filepath = output_pathbuf.parent().unwrap().join(&output_filename);
-                    println!("Writing output PDF to {output_filename}");
-                    let mut writer = BufWriter::new(
-                        OpenOptions::new()
-                            .read(true)
-                            .write(true)
-                            .create(true)
-                            .open(output_filepath)?,
-                    );
-                    writer.write(&pdf)?;
-                    writer.flush()?;
-                    println!("Successful!")
-                }
-                Err(err) => {
-                    eprintln!("Error while generating output PDF:\n{:?}", err);
-                    Err(TypstPdfGenerationError(err))?;
-                }
+fn on_select_inputs(app: AppWindow) {
+    _ = spawn_local({
+        let app = app.clone_strong();
+        async move {
+            if let Some(mut files) = AsyncFileDialog::new()
+                .add_filter("Report Input", &["json"])
+                .pick_files()
+                .await
+            {
+                files.sort_by_key(|file| file.file_name());
+                app.set_inputs(ModelRc::new(VecModel::from_iter(files.iter().map(
+                    |file| {
+                        Input {
+                            name: SharedString::from(
+                                file.path()
+                                    .components()
+                                    .next_back()
+                                    .unwrap()
+                                    .as_os_str()
+                                    .to_str()
+                                    .unwrap(),
+                            ),
+                            path: SharedString::from(file.path().to_str().unwrap()),
+                        }
+                    },
+                ))));
             }
         }
-        Err(err) => {
-            eprintln!("Error while compiling template:\n{}", err);
-            Err(err)?;
+    })
+    .inspect_err(|e| eprintln!("Could not select file: {e}"));
+}
+
+fn on_generate(app: AppWindow, inputs: ModelRc<Input>, template_index: i32) {
+    let (sender, receiver) = oneshot::channel();
+    app.set_is_generating(true);
+
+    let inputs = inputs
+        .iter()
+        .map(|input| PathBuf::from(input.path.as_str().to_string()))
+        .collect::<Vec<_>>();
+    let template_display_name = templates()[template_index as usize].to_string();
+
+    thread::spawn(move || {
+        println!("Inputs: {inputs:?}, selected template: {template_display_name}");
+        let mut is_successful = true;
+        for input_json in inputs {
+            let input_json = input_json.clone();
+            let template_display_name = template_display_name.clone();
+            let sample_id = sample_id_from_input_json_path(&input_json);
+            let destination_folder = PathBuf::from(
+                input_json
+                    .parent()
+                    .expect("No parent folder for input json"),
+            );
+
+            let deliverable_package = match &template_display_name[..] {
+                "Gleneagles_ENG" => Gleneagles {
+                    lang: Lang::EN_US,
+                    show_gleneagles_logo: true,
+                    input_json,
+                    template_display_name,
+                }
+                .deliverables(),
+                "Gleneagles_ENG (white label)" => Gleneagles {
+                    lang: Lang::EN_US,
+                    show_gleneagles_logo: false,
+                    input_json,
+                    template_display_name,
+                }
+                .deliverables(),
+                "Gleneagles_CN" => Gleneagles {
+                    lang: Lang::ZH_CN,
+                    show_gleneagles_logo: true,
+                    input_json,
+                    template_display_name,
+                }
+                .deliverables(),
+                "Gleneagles_CN (white label)" => Gleneagles {
+                    lang: Lang::ZH_CN,
+                    show_gleneagles_logo: false,
+                    input_json,
+                    template_display_name,
+                }
+                .deliverables(),
+                "Platinum_ENG" => Platinum {
+                    input_json,
+                    template_display_name,
+                }
+                .deliverables(),
+                "HKEZC_CN" => Hkezc {
+                    input_json,
+                    template_display_name,
+                }
+                .deliverables(),
+                _ => {
+                    eprintln!("Encountered unexpected template {template_display_name}");
+                    is_successful = false;
+                    break;
+                }
+            };
+
+            if let Err(err) =
+                deliverable_package.deliver(destination_folder, Some(sample_id + " Report"))
+            {
+                is_successful = false;
+                eprintln!("Error while compiling template:\n {err}");
+                break;
+            }
         }
-    }
-    Ok(())
+
+        _ = sender.send(is_successful);
+    });
+
+    let app = app.clone_strong();
+    _ = spawn_local(async_compat::Compat::new(async move {
+        if let Ok(successful) = receiver.await {
+            if successful {
+                app.set_show_success(true);
+                tokio::time::sleep(Duration::from_secs(1)).await;
+                app.set_show_success(false);
+            } else {
+                app.set_show_failure(true);
+                tokio::time::sleep(Duration::from_secs(1)).await;
+                app.set_show_failure(false);
+            }
+        }
+        app.set_is_generating(false);
+    }));
 }
 
 fn main() -> anyhow::Result<()> {
@@ -215,155 +161,15 @@ fn main() -> anyhow::Result<()> {
     )));
     app.on_select_inputs({
         let app = app.clone_strong();
-        move || {
-            _ = spawn_local({
-                let app = app.clone_strong();
-                async move {
-                    if let Some(mut files) = AsyncFileDialog::new()
-                        .add_filter("Report Input", &["json"])
-                        .pick_files()
-                        .await
-                    {
-                        files.sort_by_key(|file| file.file_name());
-                        app.set_inputs(ModelRc::new(VecModel::from_iter(files.iter().map(
-                            |file| {
-                                Input {
-                                    name: SharedString::from(
-                                        file.path()
-                                            .components()
-                                            .next_back()
-                                            .unwrap()
-                                            .as_os_str()
-                                            .to_str()
-                                            .unwrap(),
-                                    ),
-                                    path: SharedString::from(file.path().to_str().unwrap()),
-                                }
-                            },
-                        ))));
-                    }
-                }
-            })
-            .inspect_err(|e| eprintln!("Could not select file: {e}"));
-        }
+        move || on_select_inputs(app.clone_strong())
     });
     app.on_clear_inputs({
         let app = app.clone_strong();
         move || app.set_inputs(ModelRc::new(VecModel::from_iter([])))
     });
-    let generate_res = Arc::new(Mutex::new(None as Option<Result<(), String>>));
     app.on_generate({
-        let generate_res = generate_res.clone();
         let app = app.clone_strong();
-        move |inputs, template_index| {
-            app.set_is_generating(true);
-            let inputs = inputs
-                .iter()
-                .map(|input| input.path.as_str().to_string())
-                .collect::<Vec<_>>();
-            let template_display_name = templates()[template_index as usize];
-            println!("Inputs: {inputs:?}, selected template: {template_display_name}");
-            ENGINES.with(|engines| {
-                let [
-                    gleneagles_eng_engine,
-                    gleneagles_cn_engine,
-                    platinum_eng_engine,
-                    hkezc_cn_engine,
-                ] = engines.clone();
-                thread::spawn({
-                    let generate_res = generate_res.clone();
-                    move || {
-                        let res = inputs
-                            .par_iter()
-                            .map({
-                                |input| match template_display_name {
-                                    "Gleneagles_ENG" => compile(
-                                        input,
-                                        gleneagles_eng_engine.clone(),
-                                        GleneaglesTemplateArgs {
-                                            show_gleneagles_logo: true,
-                                        }
-                                        .into_dict(),
-                                        template_display_name,
-                                    ),
-                                    "Gleneagles_ENG (white label)" => compile(
-                                        input,
-                                        gleneagles_eng_engine.clone(),
-                                        GleneaglesTemplateArgs {
-                                            show_gleneagles_logo: false,
-                                        }
-                                        .into_dict(),
-                                        template_display_name,
-                                    ),
-                                    "Gleneagles_CN" => compile(
-                                        input,
-                                        gleneagles_cn_engine.clone(),
-                                        GleneaglesTemplateArgs {
-                                            show_gleneagles_logo: true,
-                                        }
-                                        .into_dict(),
-                                        template_display_name,
-                                    ),
-                                    "Gleneagles_CN (white label)" => compile(
-                                        input,
-                                        gleneagles_cn_engine.clone(),
-                                        GleneaglesTemplateArgs {
-                                            show_gleneagles_logo: false,
-                                        }
-                                        .into_dict(),
-                                        template_display_name,
-                                    ),
-                                    "Platinum_ENG" => compile(
-                                        input,
-                                        platinum_eng_engine.clone(),
-                                        PlatinumTemplateArgs {}.into_dict(),
-                                        template_display_name,
-                                    ),
-                                    "HKEZC_CN" => compile(
-                                        input,
-                                        hkezc_cn_engine.clone(),
-                                        HkezcTemplateArgs {}.into_dict(),
-                                        template_display_name,
-                                    ),
-                                    _ => anyhow::Result::Err(anyhow::Error::new(StringError(
-                                        "Template not implemented".to_string(),
-                                    ))),
-                                }
-                            })
-                            .find_any(|res| res.is_err());
-                        *generate_res.lock().unwrap() = Some(if let Some(Err(err)) = res {
-                            Err(err.to_string())
-                        } else {
-                            Ok(())
-                        });
-                    }
-                });
-            });
-            let generate_res = generate_res.clone();
-            let app = app.clone_strong();
-            _ = spawn_local(async_compat::Compat::new(async move {
-                loop {
-                    if let Some(res) = generate_res.lock().unwrap().as_ref() {
-                        match res {
-                            Ok(_) => {
-                                app.set_show_success(true);
-                                tokio::time::sleep(Duration::from_secs(1)).await;
-                                app.set_show_success(false);
-                            }
-                            Err(_) => {
-                                app.set_show_failure(true);
-                                tokio::time::sleep(Duration::from_secs(1)).await;
-                                app.set_show_failure(false);
-                            }
-                        }
-                        break;
-                    }
-                    tokio::time::sleep(Duration::from_millis(100)).await;
-                }
-                *generate_res.lock().unwrap() = None;
-                app.set_is_generating(false);
-            }));
-        }
+        move |inputs, template_index| on_generate(app.clone_strong(), inputs, template_index)
     });
     app.run()?;
     Ok(())

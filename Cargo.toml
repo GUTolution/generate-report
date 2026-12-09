@@ -8,6 +8,7 @@ anyhow = "1.0.104"
 async-compat = "0.2.6"
 derive_typst_intoval = "0.8.0"
 include_dir = { version = "0.7.4", features = ["glob"] }
+memoize = "0.6.0"
 rayon = "1.12.0"
 rfd = "0.17.2"
 slint = "1.18.1"

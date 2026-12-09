@@ -1,8 +1,10 @@
 #import "@preview/hydra:0.6.3": anchor, hydra
 #import "@preview/oxifmt:1.0.0": strfmt
 
-#let numfmt(num, e-notation: true) = {
-  if e-notation {
+#let numfmt(num, e-notation: true, display-zero: [Not detected]) = {
+  if num == 0 and display-zero != none {
+    display-zero
+  } else if e-notation {
     let s = strfmt("{:.2E}", num)
     if s.contains("E-") {
       let (s1, exponent) = s.split("E-")
@@ -78,6 +80,17 @@
     text(fill: primary, size: 15pt, counter(page).display())
   })
 }
+
+#let simple-columns(align-center: true, row-gutter: 0.5em, ..rows) = table(
+  columns: 2,
+  stroke: none,
+  inset: 0em,
+  gutter: 0.5em,
+  row-gutter: row-gutter,
+  ..for (i, content) in rows.pos().enumerate() {
+    (align(if calc.rem(i, 2) == 0 and align-center { right } else { left } + bottom, content),)
+  },
+)
 
 #let page-style = {
   let f(it) = {

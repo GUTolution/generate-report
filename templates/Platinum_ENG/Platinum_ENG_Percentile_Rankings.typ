@@ -7,7 +7,7 @@
 
 #let production = sys.inputs.at("production", default: false)
 #let report = if production { json(sys.inputs.at("input_json")) } else {
-  json("reference/MEJAM2490_platinum_report.json")
+  json("reference/MEXAN4378_platinum_report.json")
 }
 
 #{

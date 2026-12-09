@@ -1,8 +1,10 @@
 #import "@preview/hydra:0.6.3": anchor, hydra
 #import "@preview/oxifmt:1.0.0": strfmt
 
-#let numfmt(num, e-notation: true) = {
-  if e-notation {
+#let numfmt(num, e-notation: true, display-zero: [Not detected]) = {
+  if num == 0 and display-zero != none {
+    display-zero
+  } else if e-notation {
     let s = strfmt("{:.2E}", num)
     if s.contains("E-") {
       let (s1, exponent) = s.split("E-")

@@ -6,6 +6,17 @@
             "type": "shell",
             "command": "python3 ${workspaceFolder}/scripts/i18n.py",
             "problemMatcher": []
+        },
+        {
+            "type": "cargo",
+            "command": "run",
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "args": [
+                "--release"
+            ],
+            "label": "rust: cargo run"
         }
     ]
 }

@@ -11,7 +11,7 @@
 
 #let production = sys.inputs.at("production", default: false)
 #let report = if production { json(sys.inputs.at("input_json")) } else {
-  json("reference/TEPAE0923_elisa_only.json")
+  json("reference/TEPAE1924_elisa_only.json")
 }
 #{
   report.client.date_of_birth = to-date(report.client.date_of_birth)

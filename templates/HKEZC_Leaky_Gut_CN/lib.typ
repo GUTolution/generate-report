@@ -83,7 +83,7 @@
   callout-box(stroke-width: 0.08cm)[
     #set par(spacing: 1.5em)
     #set text(7pt, primary, weight: 450)
-    用戶編號 User ID: *#report.client.id* #h(3em) 出生日期 DOB: *#report.client.date_of_birth.display(date-format)* #h(3em) 性別 Gender: *#report.client.gender* #h(3em) 報告編號 Report ID: *#report.report.id*
+    用戶姓名 User Name: *#report.client.name* #h(3em) 出生日期 DOB: *#report.client.date_of_birth.display(date-format)* #h(3em) 性別 Gender: *#report.client.gender* #h(3em) 報告編號 Report ID: *#report.report.id*
 
     樣品編號 Sample ID: *#report.sample.id* #h(3em) 收集日期 Date of Collection: *#report.sample.collected_date.display(date-format)* #h(3em) 報告日期 Report Date: *#report.report.date.display(date-format)*
   ]

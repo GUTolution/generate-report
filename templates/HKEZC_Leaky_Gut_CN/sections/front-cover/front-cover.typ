@@ -58,8 +58,8 @@
       stroke: primary-container.darken(20%) + 0.7pt,
       inset: 0.5cm,
       {
-        row-name(en-us: [User ID], zh-hk: [用戶編號])
-        place(center + horizon, report.client.id)
+        row-name(en-us: [User Name], zh-hk: [用戶姓名])
+        place(center + horizon, report.client.name)
       },
       {
         row-name(en-us: [Date of Birth], zh-hk: [出生日期])

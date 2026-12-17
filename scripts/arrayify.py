@@ -8,7 +8,8 @@ def main():
     match sys.argv:
         case [_, input_file, output_file]:
             with open(input_file) as input_file:
-                lines = [line.lstrip('"').rstrip("\",").rstrip('"') for line in input_file.read().splitlines()]
+                paragraphs = input_file.read().split("\n\n")
+                lines = [ " ".join(paragraph.split("\n")).strip() for paragraph in paragraphs ]
                 with open(output_file, 'w') as output_file:
                     json.dump(lines, output_file, indent=4, ensure_ascii=False)
         case _:

@@ -1,10 +1,10 @@
 [
-    "Pancreatic function",
-    "Gluten immune reaction",
-    "Mucosal immunity",
-    "Allergy/inflammation",
-    "Inflammation IBD vs IBS",
-    "Intestinal permeability (leaky gut)",
-    "Intestinal inflammation",
-    "Innate immune marker"
+    "Pancreatic digestive enzyme output. An indirect measure of exocrine pancreatic function and how well protein is digested.",
+    "The gut lining's own immune response to gluten (gliadin). A supporting marker only, not a coeliac diagnostic.",
+    "The main antibody at the gut surface and the first line of mucosal defence. High suggests an active immune response; low suggests weakened defences.",
+    "Eosinophil activation in the gut. Points to allergic, parasitic or eosinophilic inflammation, a different pathway from calprotectin.",
+    "Neutrophil-driven gut inflammation. Helps tell inflammatory conditions (e.g. IBD) apart from functional ones (e.g. IBS).",
+    "Regulation of the tight junctions in the gut lining. An associative marker of intestinal permeability (\"leaky gut\").",
+    "Neutrophil-driven gut inflammation. A cross-check that confirms or questions the calprotectin result.",
+    "Innate antibacterial defence (Paneth cells, macrophages). A supporting inflammation marker, less validated than calprotectin."
 ]

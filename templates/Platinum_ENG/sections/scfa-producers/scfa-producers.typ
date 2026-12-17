@@ -109,6 +109,7 @@
         [Inulin / FOS fibre],
         [PHGG (Partially Hydrolysed Guar Gum)],
         [Polyphenols (e.g. berries. green tea, cocoa)],
+        [Pectin]
       ),
     ),
     producers-card(

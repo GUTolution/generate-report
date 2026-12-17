@@ -1,11 +1,12 @@
 #import "@preview/hydra:0.6.3": anchor, hydra
 #import "@preview/oxifmt:1.0.0": strfmt
+#import "@preview/zero:0.7.1": num, set-round
 
-#let numfmt(num, e-notation: true, display-zero: [Not detected]) = {
-  if num == 0 and display-zero != none {
+#let numfmt(x, e-notation: false, display-zero: [Not detected]) = {
+  if x == 0 and display-zero != none {
     display-zero
   } else if e-notation {
-    let s = strfmt("{:.2E}", num)
+    let s = strfmt("{:.2E}", x)
     if s.contains("E-") {
       let (s1, exponent) = s.split("E-")
       s = s1 + "E-" + strfmt("{:0>2}", int(s.split("E-").at(1)))
@@ -15,11 +16,11 @@
     }
     s
   } else {
-    strfmt("{:.2}", num)
+    [#num(round: (pad: false, precision: 6), group: (separator: none), x)]
   }
 }
 
-#let rangefmt(range, e-notation: true) = {
+#let rangefmt(range, e-notation: false) = {
   if range.lower == none {
     [<#numfmt(range.upper, e-notation: e-notation)]
   } else if range.upper == none {

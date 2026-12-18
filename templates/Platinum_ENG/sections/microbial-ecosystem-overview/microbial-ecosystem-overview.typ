@@ -47,13 +47,13 @@
 #let phyla-table-row(name, data) = (
   emph(name),
   numfmt(data.abundance, e-notation: false),
-  rangefmt(data.logic_operator, e-notation: false),
+  rangefmt(data.logic_operator),
   display-phyla-rating(data.rating),
 )
 #let endotoxin-table-row(name, data) = (
   emph(name),
   numfmt(data.abundance, e-notation: false),
-  rangefmt(data.logic_operator, e-notation: false),
+  rangefmt(data.logic_operator),
   display-endotoxin-rating(data.rating),
 )
 

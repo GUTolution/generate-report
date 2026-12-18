@@ -90,8 +90,8 @@
       set list(marker: bullet, marker-align: horizon + end)
       [
         #text(primary)[*PHYLUM RELATIVE ABUNDANCE*]\
-        - *Bacteroidetes #numfmt(report.at_a_glance.bacteroidetes.abundance)%*
-        - *Firmicutes #numfmt(report.at_a_glance.firmicutes.abundance)%*
+        - *Bacteroidetes #numfmt(report.at_a_glance.bacteroidetes.abundance, precision: 2)%*
+        - *Firmicutes #numfmt(report.at_a_glance.firmicutes.abundance, precision: 2)%*
         - *Proteobacteria #numfmt(report.at_a_glance.proteobacteria.abundance)%*
         - *Actinobacteria #numfmt(report.at_a_glance.actinobacteria.abundance)%*
         - *Verrucomicrobiota #numfmt(report.at_a_glance.verrucomicrobiota.abundance)%*

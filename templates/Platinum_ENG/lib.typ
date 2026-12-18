@@ -2,7 +2,7 @@
 #import "@preview/oxifmt:1.0.0": strfmt
 #import "@preview/zero:0.7.1": num, set-round
 
-#let numfmt(x, e-notation: false, display-zero: [Not detected]) = {
+#let numfmt(x, e-notation: false, display-zero: [Not detected], precision: none) = {
   if x == 0 and display-zero != none {
     display-zero
   } else if e-notation {
@@ -15,18 +15,20 @@
       s = s1 + "E+" + strfmt("{:0>2}", int(s.split("E").at(1)))
     }
     s
+  } else if precision != none {
+    [#num(round: (pad: false, precision: precision), group: (separator: none), x)]
   } else {
-    [#num(round: (pad: false, precision: 6), group: (separator: none), x)]
+    [#x]
   }
 }
 
-#let rangefmt(range, e-notation: false) = {
+#let rangefmt(range) = {
   if range.lower == none {
-    [<#numfmt(range.upper, e-notation: e-notation)]
+    [<#range.upper]
   } else if range.upper == none {
-    [>#numfmt(range.lower, e-notation: e-notation)]
+    [>#range.lower]
   } else {
-    [#numfmt(range.lower, e-notation: e-notation) -- #numfmt(range.upper, e-notation: e-notation)]
+    [#range.lower -- #range.upper]
   }
 }
 

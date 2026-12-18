@@ -32,7 +32,7 @@
         pad(x: 0.5em, text(fill: rank-to-color(
           marker.result.rank,
         ))[*#numfmt(marker.result.value, e-notation: false) #marker.unit*]),
-        [#rangefmt(marker.logic_operator, e-notation: false) #marker.unit],
+        [#rangefmt(marker.logic_operator) #marker.unit],
         [#rank-to-retest-interval(marker.result.rank)],
       )
     },

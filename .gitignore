@@ -2,5 +2,7 @@
 .DS_Store
 *.pdf
 reference/
+!templates/HKEZC_qP2_CN/reference/
+/templates/HKEZC_qP2_CN/reference/reference.json
 input/
 temp

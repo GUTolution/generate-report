@@ -43,6 +43,9 @@ impl TypstPdf {
         let mut reader = BufReader::new(OpenOptions::new().read(true).open(&self.input_json)?);
         let mut input_json = Vec::new();
         reader.read_to_end(&mut input_json)?;
+        if self.template_display_name == "HKEZC_qP2_CN" {
+            crate::products::hkezc_qp2::validate_input(&input_json)?;
+        }
         let input_json = Bytes::new(input_json);
         let template_input = TemplateInput {
             input_json,

@@ -8,10 +8,12 @@ anyhow = "1.0.104"
 async-compat = "0.2.6"
 derive_typst_intoval = "0.8.0"
 include_dir = { version = "0.7.4", features = ["glob"] }
+jsonschema = { version = "0.33", default-features = false }
 memoize = "0.6.0"
 rayon = "1.12.0"
 rfd = "0.17.2"
 slint = "1.18.1"
+serde_json = "1.0"
 tokio = { version = "1.53.1", features = ["time"] }
 typst = "0.15.1"
 typst-as-lib = { version = "0.16.0", features = ["packages", "reqwest", "typst-kit-embed-fonts", "typst-kit-fonts"] }

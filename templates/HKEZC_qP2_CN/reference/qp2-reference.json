@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "report": {
+    "id": null,
+    "date": null
+  },
+  "client": {
+    "id": null,
+    "name": null,
+    "gender": null,
+    "date_of_birth": null
+  },
+  "sample": {
+    "quality_grade": null,
+    "id": null,
+    "collected_date": null,
+    "total_mass_ug": null
+  },
+  "integrated_balance_rating": null,
+  "harmful_bacteria": [
+    {
+      "id": "HM1",
+      "name": {
+        "en_HK": "Escherichia coli"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "HM2",
+      "name": {
+        "en_HK": "Staphylococcus aureus"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "HM3",
+      "name": {
+        "en_HK": "Clostridioides difficile"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "HM4",
+      "name": {
+        "en_HK": "Candida albicans"
+      },
+      "relative_abundance": null
+    }
+  ],
+  "probiotics": [
+    {
+      "id": "P1",
+      "name": {
+        "en_HK": "Bifidobacterium breve"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "P2",
+      "name": {
+        "en_HK": "Limosilactobacillus reuteri"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "P3",
+      "name": {
+        "en_HK": "Lacticaseibacillus rhamnosus"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "P4",
+      "name": {
+        "en_HK": "Lacticaseibacillus paracasei"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "P5",
+      "name": {
+        "en_HK": "Limosilactobacillus fermentum"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "P6",
+      "name": {
+        "en_HK": "Lactiplantibacillus plantarum"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "P7",
+      "name": {
+        "en_HK": "Bifidobacterium animalis subsp. lactis"
+      },
+      "relative_abundance": null
+    },
+    {
+      "id": "P8",
+      "name": {
+        "en_HK": "Bifidobacterium longum"
+      },
+      "relative_abundance": null
+    }
+  ]
+}

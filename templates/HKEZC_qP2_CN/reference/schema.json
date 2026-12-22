@@ -1,0 +1,753 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "report": {
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "maxLength": 64,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        }
+      },
+      "required": [
+        "id",
+        "date"
+      ],
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "client": {
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "maxLength": 64,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "minLength": 1,
+          "maxLength": 100,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gender": {
+          "enum": [
+            "Male",
+            "Female",
+            "Other",
+            "Unknown",
+            null
+          ]
+        },
+        "date_of_birth": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "gender",
+        "date_of_birth"
+      ],
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "sample": {
+      "properties": {
+        "quality_grade": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "NA",
+            null
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "maxLength": 64,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "collected_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        },
+        "total_mass_ug": {
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "quality_grade",
+        "id",
+        "collected_date",
+        "total_mass_ug"
+      ],
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "integrated_balance_rating": {
+      "maximum": 5,
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "harmful_bacteria": {
+      "maxItems": 4,
+      "minItems": 4,
+      "items": {
+        "oneOf": [
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "HM1"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Escherichia coli"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "HM2"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Staphylococcus aureus"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "HM3"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Clostridioides difficile"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "HM4"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Candida albicans"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          }
+        ]
+      },
+      "type": "array",
+      "allOf": [
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "HM1"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "HM2"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "HM3"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "HM4"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "probiotics": {
+      "maxItems": 8,
+      "minItems": 8,
+      "items": {
+        "oneOf": [
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "P1"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Bifidobacterium breve"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "P2"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Limosilactobacillus reuteri"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "P3"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Lacticaseibacillus rhamnosus"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "P4"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Lacticaseibacillus paracasei"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "P5"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Limosilactobacillus fermentum"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "P6"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Lactiplantibacillus plantarum"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "P7"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Bifidobacterium animalis subsp. lactis"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          },
+          {
+            "properties": {
+              "relative_abundance": {
+                "maximum": 5,
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "id": {
+                "const": "P8"
+              },
+              "name": {
+                "properties": {
+                  "en_HK": {
+                    "const": "Bifidobacterium longum"
+                  }
+                },
+                "required": [
+                  "en_HK"
+                ],
+                "additionalProperties": false,
+                "type": "object"
+              }
+            },
+            "required": [
+              "relative_abundance",
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "type": "object"
+          }
+        ]
+      },
+      "type": "array",
+      "allOf": [
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "P1"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "P2"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "P3"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "P4"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "P5"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "P6"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "P7"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "maxContains": 1,
+          "minContains": 1,
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "P8"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "HKEZC_qP2_CN Input JSON Schema v1.0",
+  "required": [
+    "schema_version",
+    "report",
+    "client",
+    "sample",
+    "integrated_balance_rating",
+    "harmful_bacteria",
+    "probiotics"
+  ]
+}

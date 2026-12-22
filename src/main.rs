@@ -16,7 +16,8 @@ use tokio::sync::oneshot;
 use crate::{
     product::Product,
     products::{
-        gleneagles::Gleneagles, hkezc::Hkezc, hkezc_leaky_gut::HkezcLeakyGut, platinum::Platinum,
+        gleneagles::Gleneagles, hkezc::Hkezc, hkezc_leaky_gut::HkezcLeakyGut,
+        hkezc_qp2::HkezcQp2, platinum::Platinum,
     },
     utils::{Lang, sample_id_from_input_json_path, templates},
 };
@@ -58,6 +59,8 @@ fn on_select_inputs(app: AppWindow) {
 fn on_generate(app: AppWindow, inputs: ModelRc<Input>, template_index: i32) {
     let (sender, receiver) = oneshot::channel();
     app.set_is_generating(true);
+    app.set_error(SharedString::default());
+    app.set_show_failure(false);
 
     let inputs = inputs
         .iter()
@@ -68,10 +71,12 @@ fn on_generate(app: AppWindow, inputs: ModelRc<Input>, template_index: i32) {
     thread::spawn(move || {
         println!("Inputs: {inputs:?}, selected template: {template_display_name}");
         let mut is_successful = true;
+        let mut error_message = String::new();
         for input_json in inputs {
             let input_json = input_json.clone();
             let template_display_name = template_display_name.clone();
             let sample_id = sample_id_from_input_json_path(&input_json);
+            let input_display = input_json.display().to_string();
             let destination_folder = PathBuf::from(
                 input_json
                     .parent()
@@ -122,9 +127,15 @@ fn on_generate(app: AppWindow, inputs: ModelRc<Input>, template_index: i32) {
                     template_display_name,
                 }
                 .deliverables(),
+                "HKEZC_qP2_CN" => HkezcQp2 {
+                    input_json,
+                    template_display_name,
+                }
+                .deliverables(),
                 _ => {
                     eprintln!("Encountered unexpected template {template_display_name}");
                     is_successful = false;
+                    error_message = format!("Unknown template: {template_display_name}");
                     break;
                 }
             };
@@ -134,21 +145,23 @@ fn on_generate(app: AppWindow, inputs: ModelRc<Input>, template_index: i32) {
             {
                 is_successful = false;
                 eprintln!("Error while compiling template:\n {err}");
+                error_message = format!("{input_display}: {err:#}");
                 break;
             }
         }
 
-        _ = sender.send(is_successful);
+        _ = sender.send((is_successful, error_message));
     });
 
     let app = app.clone_strong();
     _ = spawn_local(async_compat::Compat::new(async move {
-        if let Ok(successful) = receiver.await {
+        if let Ok((successful, error_message)) = receiver.await {
             if successful {
                 app.set_show_success(true);
                 tokio::time::sleep(Duration::from_secs(1)).await;
                 app.set_show_success(false);
             } else {
+                app.set_error(SharedString::from(error_message));
                 app.set_show_failure(true);
                 tokio::time::sleep(Duration::from_secs(1)).await;
                 app.set_show_failure(false);

@@ -5,6 +5,8 @@
         "${workspaceFolder}/templates/Platinum_ENG/fonts/Inter-4.0",
         "${workspaceFolder}/templates/HKEZC_CN/fonts/Noto_Serif_HK",
         "${workspaceFolder}/templates/HKEZC_Leaky_Gut_CN/fonts/Noto_Sans_HK",
+        "${workspaceFolder}/templates/HKEZC_qP2_CN/fonts/Inter-4.0",
+        "${workspaceFolder}/templates/HKEZC_qP2_CN/fonts/Noto_Sans_HK",
     ],
     "[typst]": {
         "editor.suggestOnTriggerCharacters": true,

@@ -1,128 +1,84 @@
-#import "@preview/hydra:0.6.3": anchor, hydra
-#import "@preview/oxifmt:1.0.0": strfmt
-#import "@preview/cuti:0.4.0": cn-fakeitalic
-
-
+// Shared styles for the qP2 Canva layout. Imported report values remain unfilled.
+#import "sections/report-data.typ": field, display, date
+#let primary = rgb("45818e")
+#let primary-light = rgb("a2c3c8")
+#let primary-container = rgb("f1f7f7")
+#let card-heading = rgb("dce5e8")
+#let rule = rgb("cbd5d8")
+#let ink = rgb("26363d")
 #let date-format = "[day]/[month]/[year]"
 #let to-date(s) = toml(bytes("date = " + s)).date
 
-#let primary = rgb("073262")
-#let accent = rgb("f47a1f")
-#let light-accent = accent.lighten(40%)
-#let primary-container = rgb("f4f8fb")
-#let accent-container = light-accent.lighten(70%)
-
-#let accented(body) = text(fill: accent, body)
-#let light-accented(body) = text(fill: light-accent, body)
-
-#let accent-highlight(body) = highlight(top-edge: 1em, bottom-edge: -0.25em, fill: accent-container, body)
-#let gray-highlight(body) = highlight(top-edge: 1em, bottom-edge: -0.25em, fill: gray.lighten(40%), body)
-
-#let numfmt(num, display-zero: [Not detected]) = {
-  if num == 0 and display-zero != none {
-    display-zero
-  } else {
-    strfmt("{:.2}", num)
-  }
-}
-
-#let imu-blot-logo = {
-  set text(tracking: -0.3pt)
-  box(fill: primary, inset: 2.5pt)[#text(white)[IMU-Blot ]#accented[Plus]]
-}
-
-#let hexagons(size: 1.5cm, stroke: primary.lighten(25%) + 0.7pt, footer-version: false) = box(
-  width: size * if footer-version { 3.5 } else { 2.5 },
-  height: size * 1.75,
-  {
-    let hexagon = polygon.regular(vertices: 6, size: size, stroke: stroke)
-    place(left + top, hexagon)
-    place(left + top, dx: size, hexagon)
-    place(left + top, dx: size / 2, dy: size * 0.86667, hexagon)
-    place(left + top, dx: size * 1.5, dy: size * 0.86667, hexagon)
-    if footer-version {
-      place(left + top, dx: size * 2.5, dy: size * 0.86667, hexagon)
-    }
-  },
+#let logos(height: 10mm) = stack(
+  dir: ltr, spacing: 2mm,
+  image("images/gutolution-logo.svg", height: height),
+  image("images/hkezc-logo.png", height: height),
 )
 
 #let style(body) = {
-  show heading.where(level: 1): it => box(
-    fill: primary,
-    inset: (x: 0.5em, y: 0.7em),
-    width: 100%,
-    text(fill: white, size: 11.5pt, weight: "semibold", {
-      set par(leading: 1.1em)
-      it
-    }),
-  )
-  show heading.where(level: 2): set text(size: 15pt, fill: primary, weight: "semibold")
-  set text(size: 11pt, font: ("Inter", "Noto Sans HK"), weight: 450, features: ("cv05",), lang: "zh", region: "hk")
-  set underline(offset: 0.17em)
-  set par(justify: true)
-  show math.equation: set text(font: "Inter")
-  show ">=": math.gt.eq
-  show "<=": math.lt.eq
-  show link: set text(fill: blue)
-  show link: it => underline(it)
-  show emph: it => {
-    show regex("\p{Han}"): cn-fakeitalic
-    it
-  }
+  set text(font: ("Inter", "Noto Sans HK"), size: 8.5pt, fill: ink, weight: 400, lang: "zh", region: "hk")
+  set par(justify: false, leading: 0.55em, spacing: 0.8em)
+  set heading(numbering: none)
   body
 }
 
-#let callout-box(stroke-width: 0.15cm, body) = box(
-  stroke: (left: accent + stroke-width),
-  inset: (x: 0.4cm, y: 0.1cm),
-  body,
+#let title-bar(zh, en) = block(
+  width: 100%, fill: primary, stroke: primary-light + 0.65pt,
+  inset: (x: 2mm, y: 2mm), above: 0pt, below: 4mm,
+  text(fill: white, size: 10.5pt, weight: 650)[#zh #linebreak() #text(size: 10pt, en)],
 )
+#let part-title(zh) = block(above: 0pt, below: 8mm, text(fill: primary, size: 10pt, weight: 600, zh))
+
+// Space reserved for imported values and result annotations.
+#let content-space(height: 25mm, outlined: false) = block(
+  width: 100%, height: height, above: 0pt, below: 4mm,
+  stroke: if outlined { rule + 0.4pt } else { none },
+)
+#let blank-rule(width: 100%) = box(width: width, line(length: 100%, stroke: rule + 0.4pt))
 
 #let page-header(report) = {
-  set par(spacing: 0.8em)
-  callout-box(stroke-width: 0.08cm)[
-    #set par(spacing: 1.5em)
-    #set text(7pt, primary, weight: 450)
-    用戶姓名 User Name: *#report.client.name* #h(3em) 出生日期 DOB: *#report.client.date_of_birth.display(date-format)* #h(3em) 性別 Gender: *#report.client.gender* #h(3em) 報告編號 Report ID: *#report.report.id*
-
-    樣品編號 Sample ID: *#report.sample.id* #h(3em) 收集日期 Date of Collection: *#report.sample.collected_date.display(date-format)* #h(3em) 報告日期 Report Date: *#report.report.date.display(date-format)*
-  ]
-  line(length: 100%, stroke: primary-container.darken(20%))
-}
-
-#let page-footer = align(right, context [Page #counter(page).display() / #counter(page).final().at(0)])
-
-#let page-style(report) = {
-  let f(it) = {
-    set page(
-      paper: "a4",
-      header: page-header(report),
-      footer: page-footer,
-      margin: (top: 2.5cm, x: 13%, bottom: 2cm),
-    )
-    it
-  }
-
-  f
-}
-
-#let risk-slider(risk: 1) = {
-  let slider-index = 3 - risk
-  let risk-color-palette = (rgb("E06666"), rgb("E69138"), rgb("45818D"))
-  let slider-tab = rotate(180deg, polygon.regular(
-    vertices: 3,
-    size: 20pt,
-    stroke: none,
-    fill: risk-color-palette.at(slider-index),
-  ))
-  table(
-    columns: (1fr,) * 3,
-    stroke: (x, y) => if y == 1 { black + 1pt } else { none },
-    inset: (x, y) => if y == 1 { (y: 8pt) } else { 0pt },
-    fill: (x, y) => if y == 1 { risk-color-palette.at(x) } else { none },
-    row-gutter: 3pt,
-    align: center + horizon,
-    ..range(3).map(i => if i == slider-index { slider-tab } else { none }),
-    text(white)[風險較高\ *High Risk*], text(white)[風險中等\ *Mild Risk*], text(white)[風險較小\ *Little Risk*],
+  grid(columns: (1fr, auto), column-gutter: 3mm, align: top,
+    text(size: 6pt)[
+      #grid(columns: (1fr, 1fr), column-gutter: 2mm, row-gutter: 1.5mm,
+        [出生日期 DOB: #date(field(field(report, "client"), "date_of_birth"))],
+        [性別 Gender: #display(field(field(report, "client"), "gender"))],
+        [收集日期 Collected: #date(field(field(report, "sample"), "collected_date"))],
+        [報告日期 Report Date: #date(field(field(report, "report"), "date"))],
+      )
+    ],
+    logos(height: 8mm),
   )
+  v(2mm)
+  text(size: 7.2pt, fill: primary, weight: 600)[濕敏腸道菌群 qP2 全面檢測  Gut microbiome qP2 analysis]
+}
+#let page-footer = align(right, context text(size: 7.5pt)[Page #counter(page).display() / #counter(page).final().at(0)])
+#let page-style(report) = body => {
+  set page(paper: "a4", margin: (top: 38mm, x: 25mm, bottom: 18mm),
+    header: page-header(report), header-ascent: 12mm,
+    footer: page-footer, footer-descent: 7mm)
+  body
+}
+
+#let balance-labels = ("嚴重失衡", "中度失衡", "輕度失衡", "大致平衡", "高度平衡")
+#let balance-english = ("Severe Imbalance", "Moderate Imbalance", "Mild Imbalance", "Generally Balanced", "Well Balanced")
+#let balance-colors = (rgb("473c38"), rgb("b83143"), rgb("e8b344"), rgb("94b143"), rgb("3f7792"))
+#let result-labels = ("嚴重過少", "輕微過少", "平衡", "輕微過多", "嚴重過多")
+#let result-colors = (rgb("8562ea"), rgb("76b9f0"), rgb("67902c"), rgb("b83143"), rgb("736661"))
+#let result-bar = grid(columns: (1fr,) * 5, column-gutter: 0pt,
+  ..result-colors.map(color => rect(width: 100%, height: 1.2mm, stroke: none, fill: color)),
+)
+#let balance-bar = grid(columns: (1fr,) * 5, align: center,
+  ..range(5).map(i => block(width: 100%, height: 17mm, inset: (x: 1mm, y: 2mm),
+    fill: balance-colors.at(i), align(center + horizon, text(size: 8pt, fill: white, weight: 600)[
+      #balance-labels.at(i) #linebreak() #text(size: 6.6pt, balance-english.at(i))
+    ]))),
+)
+
+// Fixed bilingual copy is supplied by the chapter, alongside its layout.
+#let bilingual(zh, en) = {
+  set text(size: 8.5pt)
+  set par(leading: 0.55em, spacing: 0.8em)
+  let paragraphs(copy) = copy.split("\n\n").map(part => [#part]).join(parbreak())
+  block(above: 0pt, below: 2mm, paragraphs(zh))
+  block(above: 0pt, below: 3mm, paragraphs(en))
 }

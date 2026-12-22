@@ -63,6 +63,12 @@ export component AppWindow inherits Window {
             selected-index <=> template-index;
         }
 
+        if error != "": Text {
+            text: root.error;
+            color: red;
+            wrap: word-wrap;
+        }
+
         HorizontalBox {
             alignment: LayoutAlignment.center;
             VerticalBox {

@@ -4,7 +4,7 @@
 #let probiotics(report) = {
   pagebreak(weak: true)
   page[
-    
+
     #title-bar([2.4 益生菌解讀 — 共8個菌種], [Probiotics — 8 Species in Total])
     #probiotic-card(report, "P1", "短雙歧桿菌", "Bifidobacterium breve")[
       #bilingual("短雙歧桿菌是嬰兒腸道最早定植的菌種之一，在成人腸道中的比例會隨年齡增長及飲食習慣改變而下降。此菌能發酵多種碳水化合物，產生乳酸及醋酸，有助維持腸道酸性環境、支持腸道屏障功能及免疫調節。部分菌株亦被發現能合成葉酸，但此特性因菌株而異。", "Bifidobacterium breve is one of the earliest colonisers of the infant gut, and its proportion in the adult gut declines with age and with changes in diet. The organism ferments a range of carbohydrates to lactate and acetate, which helps maintain an acidic environment in the gut and supports barrier function and immune regulation. Some strains have also been shown to synthesise folate, although this property is strain-dependent.")

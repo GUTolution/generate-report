@@ -2,7 +2,7 @@ name: qP2 application CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/hkezc-qp2]
   pull_request:
     branches: [main]
   workflow_dispatch:

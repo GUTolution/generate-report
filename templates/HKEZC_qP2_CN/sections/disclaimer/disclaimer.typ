@@ -1,7 +1,7 @@
 #import "../../lib.typ": *
 
 #let disclaimer(report) = page[
-  
+
   #title-bar([免責聲明、風險及檢測限制], [Disclaimer, Risks, and Limitations])
   #set text(fill: primary)
   #text(size: 8.5pt, weight: 650)[免責聲明與重要說明 / Disclaimer & Important Notes]

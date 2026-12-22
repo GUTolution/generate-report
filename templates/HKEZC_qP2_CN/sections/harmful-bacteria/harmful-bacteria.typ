@@ -4,16 +4,16 @@
 #let harmful-bacteria(report) = {
   pagebreak(weak: true)
   page[
-    
+
     #title-bar([2.3 潛在有害菌解讀 — 共4個微生物目標], [Potentially Harmful Microorganisms — 4 Targets in Total])
-    #harmful-card(report, 
+    #harmful-card(report,
       "HM1",
       "大腸桿菌",
       "Escherichia coli",
       significance: [#bilingual("大腸桿菌是腸道常見菌群之一，大部分菌株無害。部分致病型與腸道發炎及腸道屏障受損相關。當此菌過度生長時，可能增加腸道發炎訊號、影響腸道屏障的完整性，間接與過敏體質及皮膚發炎傾向相關。", "Escherichia coli is a common member of the gut microbiota, and most strains are harmless. Certain pathotypes are associated with intestinal inflammation and impaired barrier function. Overgrowth may increase inflammatory signalling and compromise the integrity of the intestinal barrier, which is indirectly relevant to an allergic tendency and inflammatory skin conditions")],
       sources: [#bilingual("受污染的水源及食物、未徹底煮熟的肉類、生熟食物交叉污染、未經消毒或保存不當的飲品，以及處理食物前未洗手。", "Contaminated water and food, undercooked meat, cross-contamination between raw and cooked foods, unpasteurized or improperly stored drinks and poor hand hygiene before handling food.")],
     )
-    #harmful-card(report, 
+    #harmful-card(report,
       "HM2",
       "金黃色葡萄球菌",
       "Staphylococcus aureus",
@@ -22,15 +22,15 @@
     )
   ]
   page[
-    
-    #harmful-card(report, 
+
+    #harmful-card(report,
       "HM3",
       "艱難梭菌",
       "Clostridioides difficile",
       significance: [#bilingual("艱難梭菌可無症狀帶菌於腸道；當腸道微生態平衡被打破時，便會大量增殖，可能引起腹瀉、腹痛及腸道發炎。單憑檢出此菌並不等同現時正處於感染狀態或發病（可屬無症狀帶菌）。", "Clostridioides difficile forms spores, and some strains produce toxins that can cause diarrhoea, abdominal pain, and intestinal inflammation. Risk is higher with antibiotic use, particularly broad-spectrum antibiotics, with hospitalisation and with older age. When colonisation resistance is weakened by antibiotics, long-term acid suppression or hospitalisation, diarrhoea, abdominal pain and intestinal inflammation may occur. Detection of the organism does not by itself indicate current infection or diarrhoea.")],
       sources: [#bilingual("艱難梭菌可產生毒素及芽孢（酒精搓手液難殺滅），常潛伏於醫院及護理設施的表面與器材。高危因素：  使用抗生素（尤以廣譜抗生素）、長期服用胃酸抑制劑（抑酸劑）、住院及年長人士。", "Clostridioides difficile can produce toxins and spores (which are resistant to alcohol-based hand rubs), commonly persisting on surfaces and equipment in hospitals and care facilities.Risk Factors: Antibiotic use (particularly broad-spectrum antibiotics), long-term use of acid suppressants (gastric acid inhibitors), hospitalisation, and older adults.")],
     )
-    #harmful-card(report, 
+    #harmful-card(report,
       "HM4",
       "白色念珠菌",
       "Candida albicans",

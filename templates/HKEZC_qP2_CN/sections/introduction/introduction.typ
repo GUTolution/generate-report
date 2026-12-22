@@ -2,7 +2,7 @@
 
 #let introduction(report) = {
   page[
-    
+
     #part-title([第一部分：科學原理及檢測技術（共三部分）])
     #title-bar([1.1 科學化了解腸道菌群], [A Scientific Understanding of Gut Microbiota])
     #bilingual("腸道內棲息着多種微生物，在消化、免疫系統、大腦功能、新陳代謝和疾病預防方面發揮著至關重要的作用。當菌叢失衡，腸道屏障、免疫調節及代謝功能可能同時受到影響，並有機會引發或加重濕疹、過敏等與免疫相關的健康問題。因此，精準找出腸道微生物菌叢的失衡狀況，是處理這些問題的關鍵第一步。
@@ -12,7 +12,7 @@
 Thousands of species coexist in the gut, and each carries a different health implication. Answering the practical question of which organism is elevated and which is reduced requires a method that targets defined organisms and returns stable quantitative results—— quantitative Polymerase Chain Reaction (qPCR).")
   ]
   page[
-    
+
     #title-bar([1.2 qPCR（實時定量聚合酶鏈反應）技術], [qPCR (Quantitative polymerase chain reaction) technology])
     #bilingual("本檢測採用實時定量聚合酶鏈反應 (qPCR)，針對與腸道微生態平衡及皮膚免疫相關的特定菌種進行定量分析。整個流程以分子生物學上成熟且標準化的方法進行，結果直接對應所檢測的菌種，毋須經由模型推算或資料後處理。", "This test uses Quantitative polymerase chain reaction (qPCR) to quantify a defined panel of bacterial and fungal targets relevant to gut microbial balance and skin immunity. The workflow is a mature, standardised molecular method, and each result corresponds directly to the organism tested, without modelling or post-hoc data inference.")
     #block(breakable: false)[
@@ -35,7 +35,7 @@ Thousands of species coexist in the gut, and each carries a different health imp
     ]
   ]
   page[
-    
+
 
     #title-bar([1.3 【腸-腦-皮軸】的關係及針對處理濕疹及其他皮膚症狀之應用], [The role of the Gut–Brain–Skin Axis])
     // The text above the illustration still awaits the original Canva copy.
@@ -59,7 +59,7 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #align(center, image("images/gut-brain-skin-axis.svg", width: 125mm))
   ]
   page[
-    
+
     #title-bar([1.4 通用益生菌的局限], [The Limitations of Generic Probiotics])
     #bilingual("益生菌常被視為腸道健康的通用方案。然而，同一配方應用於不同個體，效果存在相當差異。益生菌能否有效定植腸道和產生預期代謝物，均受菌株特性及宿主腸道環境影響；腸道微生態具高度個體差異，故單一配方難以適用於所有人。", "Probiotic products are frequently presented as a general solution for gut health. Yet the same formulation produces variable outcomes across individuals. Effective colonisation and metabolite production depend on strain characteristics and the host's gut environment, and the microbiome is highly individualised; no single formulation suits all users.")
     #v(2mm)
@@ -75,7 +75,7 @@ Thousands of species coexist in the gut, and each carries a different health imp
     ]))
   ]
   page[
-    
+
     #title-bar([1.7 本檢測關注兩類微生物], [Two Categories Covered by This Test])
     #bilingual("本專屬檢測組合專為關注濕疹及過敏的腸道健康需要而設計，以即時定量聚合酶鏈反應（qPCR）分析糞便樣本中的 12 個指定微生物目標，包括: 4 種潛在有害菌 及 8 種益生。透過了解這些菌種的數量及分佈，檢測可為評估與濕疹及過敏相關的腸道微生態提供參考，並協助專業人員因應個人情況，探討更有方向的飲食、生活習慣及營養管理。", "This exclusive test has been specifically designed to support gut health assessment in the context of eczema and allergies. Using quantitative polymerase chain reaction (qPCR), it analyses 12 selected microbial targets in a stool sample, including four potentially harmful bacteria and eight probiotic-associated bacteria. By providing information about the quantities and distribution of these microorganisms, the test offers insights into the gut microbiome in the context of eczema and allergies. It can also help practitioners explore more targeted dietary, lifestyle and nutritional approaches based on individual needs.")
     #v(2mm)

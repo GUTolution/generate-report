@@ -1,3 +1,3 @@
-# qP2 JSON input v1.0
+# qP2 JSON input
 
-See [JSON-standard.md](JSON-standard.md) for the current field contract, schema validation, examples and generation commands.
+See [JSON-standard.md](JSON-standard.md) for the field contract, schema validation, examples and generation commands.

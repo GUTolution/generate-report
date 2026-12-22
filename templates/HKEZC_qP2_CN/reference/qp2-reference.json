@@ -5,16 +5,13 @@
     "date": null
   },
   "client": {
-    "id": null,
     "name": null,
     "gender": null,
     "date_of_birth": null
   },
   "sample": {
-    "quality_grade": null,
     "id": null,
-    "collected_date": null,
-    "total_mass_ug": null
+    "collected_date": null
   },
   "integrated_balance_rating": null,
   "harmful_bacteria": [
@@ -58,49 +55,49 @@
     {
       "id": "P2",
       "name": {
-        "en_HK": "Limosilactobacillus reuteri"
+        "en_HK": "Lacticaseibacillus rhamnosus"
       },
       "relative_abundance": null
     },
     {
       "id": "P3",
       "name": {
-        "en_HK": "Lacticaseibacillus rhamnosus"
+        "en_HK": "Lacticaseibacillus paracasei"
       },
       "relative_abundance": null
     },
     {
       "id": "P4",
       "name": {
-        "en_HK": "Lacticaseibacillus paracasei"
+        "en_HK": "Lactiplantibacillus plantarum"
       },
       "relative_abundance": null
     },
     {
       "id": "P5",
       "name": {
-        "en_HK": "Limosilactobacillus fermentum"
+        "en_HK": "Bifidobacterium animalis subsp. lactis"
       },
       "relative_abundance": null
     },
     {
       "id": "P6",
       "name": {
-        "en_HK": "Lactiplantibacillus plantarum"
+        "en_HK": "Bifidobacterium longum"
       },
       "relative_abundance": null
     },
     {
       "id": "P7",
       "name": {
-        "en_HK": "Bifidobacterium animalis subsp. lactis"
+        "en_HK": "Ligilactobacillus salivarius"
       },
       "relative_abundance": null
     },
     {
       "id": "P8",
       "name": {
-        "en_HK": "Bifidobacterium longum"
+        "en_HK": "Lactobacillus acidophilus"
       },
       "relative_abundance": null
     }

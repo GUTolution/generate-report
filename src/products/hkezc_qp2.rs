@@ -51,7 +51,7 @@ pub fn validate_input(bytes: &[u8]) -> anyhow::Result<()> {
         .collect();
     anyhow::ensure!(
         errors.is_empty(),
-        "qP2 input does not match specification v1.0:\n{}",
+        "qP2 input does not match specification:\n{}",
         errors.join("\n")
     );
     Ok(())
@@ -66,7 +66,10 @@ mod tests {
     #[test]
     fn accepts_complete_blank_and_reordered_inputs() {
         validate_input(SAMPLE.as_bytes()).unwrap();
-        validate_input(include_bytes!("../../templates/HKEZC_qP2_CN/reference/qp2-reference.json")).unwrap();
+        validate_input(include_bytes!(
+            "../../templates/HKEZC_qP2_CN/reference/qp2-reference.json"
+        ))
+        .unwrap();
         let mut input: serde_json::Value = serde_json::from_str(SAMPLE).unwrap();
         input["probiotics"].as_array_mut().unwrap().reverse();
         validate_input(&serde_json::to_vec(&input).unwrap()).unwrap();
@@ -77,13 +80,23 @@ mod tests {
         for (path, value) in [
             ("/probiotics/0/relative_abundance", serde_json::json!(6)),
             ("/probiotics/0/id", serde_json::json!("P2")),
-            ("/probiotics/0/name/en_HK", serde_json::json!("Wrong species")),
+            (
+                "/probiotics/0/name/en_HK",
+                serde_json::json!("Wrong species"),
+            ),
+            (
+                "/probiotics/1/name/en_HK",
+                serde_json::json!("Bifidobacterium breve"),
+            ),
             ("/report/date", serde_json::json!("2026-02-30")),
-            ("/sample/total_mass_ug", serde_json::json!(-1)),
+            ("/schema_version", serde_json::json!("invalid")),
         ] {
             let mut input: serde_json::Value = serde_json::from_str(SAMPLE).unwrap();
             *input.pointer_mut(path).unwrap() = value;
-            assert!(validate_input(&serde_json::to_vec(&input).unwrap()).is_err(), "accepted {path}");
+            assert!(
+                validate_input(&serde_json::to_vec(&input).unwrap()).is_err(),
+                "accepted {path}"
+            );
         }
         assert!(validate_input(b"not JSON").is_err());
     }
@@ -94,11 +107,14 @@ mod tests {
 
         let mut inputs = Dict::new();
         inputs.insert("production".into(), true.into_value());
-        inputs.insert("input_json".into(), Bytes::new(SAMPLE.as_bytes().to_vec()).into_value());
+        inputs.insert(
+            "input_json".into(),
+            Bytes::new(SAMPLE.as_bytes().to_vec()).into_value(),
+        );
         let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
         let document = engine.compile_with_input(inputs).output.unwrap();
         let pdf = typst_pdf::pdf(&document, &Default::default()).unwrap();
         assert!(!pdf.is_empty());
-        assert_eq!(document.pages().len(), 13);
+        assert_eq!(document.pages().len(), 15);
     }
 }

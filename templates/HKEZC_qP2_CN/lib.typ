@@ -16,8 +16,8 @@
 )
 
 #let style(body) = {
-  set text(font: ("Inter", "Noto Sans HK"), size: 8.5pt, fill: ink, weight: 400, lang: "zh", region: "hk")
-  set par(justify: false, leading: 0.55em, spacing: 0.8em)
+  set text(font: ("Inter", "Noto Sans HK"), size: 11pt, fill: ink, weight: 400, lang: "zh", region: "hk")
+  set par(justify: false, leading: 0.65em, spacing: 0.8em)
   set heading(numbering: none)
   body
 }
@@ -25,7 +25,7 @@
 #let title-bar(zh, en) = block(
   width: 100%, fill: primary, stroke: primary-light + 0.65pt,
   inset: (x: 2mm, y: 2mm), above: 0pt, below: 4mm,
-  text(fill: white, size: 10.5pt, weight: 650)[#zh #linebreak() #text(size: 10pt, en)],
+  text(fill: white, size: 11pt, weight: 650)[#zh #linebreak() #text(size: 11pt, en)],
 )
 #let part-title(zh) = block(above: 0pt, below: 8mm, text(fill: primary, size: 10pt, weight: 600, zh))
 
@@ -39,29 +39,31 @@
 #let page-header(report) = {
   grid(columns: (1fr, auto), column-gutter: 3mm, align: top,
     text(size: 6pt)[
-      #grid(columns: (1fr, 1fr), column-gutter: 2mm, row-gutter: 1.5mm,
+      #grid(columns: (1fr, 1fr, 1.35fr), column-gutter: 2mm, row-gutter: 1.5mm,
+        [#display(field(field(report, "client"), "name"))],
         [出生日期 DOB: #date(field(field(report, "client"), "date_of_birth"))],
+        [收集日期 Date of Collection: #date(field(field(report, "sample"), "collected_date"))],
+        [],
         [性別 Gender: #display(field(field(report, "client"), "gender"))],
-        [收集日期 Collected: #date(field(field(report, "sample"), "collected_date"))],
         [報告日期 Report Date: #date(field(field(report, "report"), "date"))],
       )
     ],
     logos(height: 8mm),
   )
   v(2mm)
-  text(size: 7.2pt, fill: primary, weight: 600)[濕敏腸道菌群 qP2 全面檢測  Gut microbiome qP2 analysis]
+  text(size: 7.2pt, fill: primary, weight: 600)[qP2 濕敏腸道菌檢測  qP2 Gut microbiome analysis for Allergy and Eczema]
 }
 #let page-footer = align(right, context text(size: 7.5pt)[Page #counter(page).display() / #counter(page).final().at(0)])
 #let page-style(report) = body => {
-  set page(paper: "a4", margin: (top: 38mm, x: 25mm, bottom: 18mm),
+  set page(paper: "a4", margin: (top: 42mm, x: 25mm, bottom: 18mm),
     header: page-header(report), header-ascent: 12mm,
-    footer: page-footer, footer-descent: 7mm)
+    footer: page-footer, footer-descent: 12mm)
   body
 }
 
 #let balance-labels = ("嚴重失衡", "中度失衡", "輕度失衡", "大致平衡", "高度平衡")
 #let balance-english = ("Severe Imbalance", "Moderate Imbalance", "Mild Imbalance", "Generally Balanced", "Well Balanced")
-#let balance-colors = (rgb("473c38"), rgb("b83143"), rgb("e8b344"), rgb("94b143"), rgb("3f7792"))
+#let balance-colors = (black, rgb("cc0000"), rgb("e69138"), rgb("6aa84f"), rgb("3c78d8"))
 #let result-labels = ("嚴重過少", "輕微過少", "平衡", "輕微過多", "嚴重過多")
 #let result-colors = (rgb("8562ea"), rgb("76b9f0"), rgb("67902c"), rgb("b83143"), rgb("736661"))
 #let result-bar = grid(columns: (1fr,) * 5, column-gutter: 0pt,
@@ -76,9 +78,15 @@
 
 // Fixed bilingual copy is supplied by the chapter, alongside its layout.
 #let bilingual(zh, en) = {
-  set text(size: 8.5pt)
-  set par(leading: 0.55em, spacing: 0.8em)
-  let paragraphs(copy) = copy.split("\n\n").map(part => [#part]).join(parbreak())
-  block(above: 0pt, below: 2mm, paragraphs(zh))
-  block(above: 0pt, below: 3mm, paragraphs(en))
+  set par(leading: 0.65em, spacing: 0.8em)
+  let paragraphs(copy) = {
+    for (index, part) in copy.split("\n\n").enumerate() {
+      if index > 0 { v(3.5mm, weak: false) }
+      block(above: 0pt, below: 0pt)[#part]
+    }
+  }
+  paragraphs(zh)
+  v(4.5mm, weak: false)
+  paragraphs(en)
+  v(3mm, weak: true)
 }

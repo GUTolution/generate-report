@@ -9,7 +9,7 @@
 
 #set document(title: [qP2 濕敏腸道菌檢測], author: "GUTolution")
 
-// JSON ratings drive the result ticks; missing values remain blank.
+// JSON ratings drive the result arrows; missing values remain blank.
 #let production-input = sys.inputs.at("production", default: false)
 #let production = production-input == true or production-input == "true"
 #let report = if production { json(sys.inputs.at("input_json")) } else {

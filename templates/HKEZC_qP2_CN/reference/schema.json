@@ -32,14 +32,6 @@
     },
     "client": {
       "properties": {
-        "id": {
-          "minLength": 1,
-          "maxLength": 64,
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "name": {
           "minLength": 1,
           "maxLength": 100,
@@ -67,7 +59,6 @@
         }
       },
       "required": [
-        "id",
         "name",
         "gender",
         "date_of_birth"
@@ -77,15 +68,6 @@
     },
     "sample": {
       "properties": {
-        "quality_grade": {
-          "enum": [
-            "A",
-            "B",
-            "C",
-            "NA",
-            null
-          ]
-        },
         "id": {
           "minLength": 1,
           "maxLength": 64,
@@ -101,20 +83,11 @@
           ],
           "format": "date",
           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
-        },
-        "total_mass_ug": {
-          "minimum": 0,
-          "type": [
-            "number",
-            "null"
-          ]
         }
       },
       "required": [
-        "quality_grade",
         "id",
-        "collected_date",
-        "total_mass_ug"
+        "collected_date"
       ],
       "additionalProperties": false,
       "type": "object"
@@ -389,7 +362,7 @@
               "name": {
                 "properties": {
                   "en_HK": {
-                    "const": "Limosilactobacillus reuteri"
+                    "const": "Lacticaseibacillus rhamnosus"
                   }
                 },
                 "required": [
@@ -423,7 +396,7 @@
               "name": {
                 "properties": {
                   "en_HK": {
-                    "const": "Lacticaseibacillus rhamnosus"
+                    "const": "Lacticaseibacillus paracasei"
                   }
                 },
                 "required": [
@@ -457,7 +430,7 @@
               "name": {
                 "properties": {
                   "en_HK": {
-                    "const": "Lacticaseibacillus paracasei"
+                    "const": "Lactiplantibacillus plantarum"
                   }
                 },
                 "required": [
@@ -491,7 +464,7 @@
               "name": {
                 "properties": {
                   "en_HK": {
-                    "const": "Limosilactobacillus fermentum"
+                    "const": "Bifidobacterium animalis subsp. lactis"
                   }
                 },
                 "required": [
@@ -525,7 +498,7 @@
               "name": {
                 "properties": {
                   "en_HK": {
-                    "const": "Lactiplantibacillus plantarum"
+                    "const": "Bifidobacterium longum"
                   }
                 },
                 "required": [
@@ -559,7 +532,7 @@
               "name": {
                 "properties": {
                   "en_HK": {
-                    "const": "Bifidobacterium animalis subsp. lactis"
+                    "const": "Ligilactobacillus salivarius"
                   }
                 },
                 "required": [
@@ -593,7 +566,7 @@
               "name": {
                 "properties": {
                   "en_HK": {
-                    "const": "Bifidobacterium longum"
+                    "const": "Lactobacillus acidophilus"
                   }
                 },
                 "required": [
@@ -740,7 +713,7 @@
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
-  "title": "HKEZC_qP2_CN Input JSON Schema v1.0",
+  "title": "HKEZC_qP2_CN Input JSON Schema",
   "required": [
     "schema_version",
     "report",

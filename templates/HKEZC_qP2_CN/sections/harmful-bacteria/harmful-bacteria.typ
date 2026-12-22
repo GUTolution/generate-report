@@ -4,8 +4,9 @@
 #let harmful-bacteria(report) = {
   pagebreak(weak: true)
   page[
+    #set text(size: 10pt)
 
-    #title-bar([2.3 潛在有害菌解讀 — 共4個微生物目標], [Potentially Harmful Microorganisms — 4 Targets in Total])
+    #title-bar([2.3 潛在有害菌解讀 - 共4個菌種], [Potentially Harmful Microorganisms - 4 species in total])
     #harmful-card(report,
       "HM1",
       "大腸桿菌",
@@ -22,20 +23,21 @@
     )
   ]
   page[
+    #set text(size: 10pt)
 
     #harmful-card(report,
       "HM3",
       "艱難梭菌",
       "Clostridioides difficile",
-      significance: [#bilingual("艱難梭菌可無症狀帶菌於腸道；當腸道微生態平衡被打破時，便會大量增殖，可能引起腹瀉、腹痛及腸道發炎。單憑檢出此菌並不等同現時正處於感染狀態或發病（可屬無症狀帶菌）。", "Clostridioides difficile forms spores, and some strains produce toxins that can cause diarrhoea, abdominal pain, and intestinal inflammation. Risk is higher with antibiotic use, particularly broad-spectrum antibiotics, with hospitalisation and with older age. When colonisation resistance is weakened by antibiotics, long-term acid suppression or hospitalisation, diarrhoea, abdominal pain and intestinal inflammation may occur. Detection of the organism does not by itself indicate current infection or diarrhoea.")],
-      sources: [#bilingual("艱難梭菌可產生毒素及芽孢（酒精搓手液難殺滅），常潛伏於醫院及護理設施的表面與器材。高危因素：  使用抗生素（尤以廣譜抗生素）、長期服用胃酸抑制劑（抑酸劑）、住院及年長人士。", "Clostridioides difficile can produce toxins and spores (which are resistant to alcohol-based hand rubs), commonly persisting on surfaces and equipment in hospitals and care facilities.Risk Factors: Antibiotic use (particularly broad-spectrum antibiotics), long-term use of acid suppressants (gastric acid inhibitors), hospitalisation, and older adults.")],
+      significance: [#bilingual("艱難梭菌可無症狀帶菌於腸道；當腸道微生態平衡被打破時，便會大量增殖，可能引起腹瀉、腹痛及腸道發炎。單憑檢出此菌並不等同現時正處於感染狀態或發病（可屬無症狀帶菌）。", "Clostridioides difficile can colonise the gut asymptomatically. When the gut microbial balance is disrupted, it can proliferate extensively, potentially causing diarrhoea, abdominal pain and intestinal inflammation. Detection of this organism alone does not mean the person is currently infected or symptomatic (it may represent asymptomatic carriage).")],
+      sources: [#bilingual("艱難梭菌可產生毒素及芽孢（酒精搓手液難殺滅），常潛伏於醫院及護理設施的表面與器材。高危因素：  使用抗生素（尤以廣譜抗生素）、長期服用胃酸抑制劑（抑酸劑）、住院及年長人士。", "Clostridioides difficile can produce toxins and spores (which are resistant to alcohol-based hand rubs), commonly persisting on surfaces and equipment in hospitals and care facilities. Risk Factors: Antibiotic use (particularly broad-spectrum antibiotics), long-term use of acid suppressants (gastric acid inhibitors), hospitalisation, and older adults.")],
     )
     #harmful-card(report,
       "HM4",
       "白色念珠菌",
       "Candida albicans",
       significance: [#bilingual("白色念珠菌是腸道常見的伺機性酵母菌（真菌）。在菌群失衡、抗生素使用或高糖飲食的背景下，此菌可能過度增生。過度增生與腸道菌群失衡、腸道通透性增加及過敏體質相關；有研究亦觀察到腸道念珠菌定植與異位性皮膚炎之間的關聯。", "Candida albicans is a common opportunistic yeast (fungus) . Overgrowth may occur against a background of dysbiosis, antibiotic use or high sugar intake. Overgrowth has been linked to dysbiosis, increased intestinal permeability and an atopic tendency, and studies have observed an association between intestinal Candida colonisation and atopic dermatitis.")],
-      sources: [#bilingual("常見於口腔、腸道及皮膚，多數情況下與人體共存。高危因素：高糖及高精製澱粉飲食、重複使用抗生素、免疫力下降，以及長期潮濕溫暖的皮膚環境。", "Commonly found in the oral cavity, gut, and on the skin; coexists harmlessly with the human body in most cases.Risk Factors: High-sugar and high-refined starch, repeated antibiotic use, weakened immunity, and persistently warm, moist skin environments.")],
+      sources: [#bilingual("白色念珠菌常見於口腔、腸道及皮膚，多數情況下與人體共存。高危因素：高糖及高精製澱粉飲食、重複使用抗生素、免疫力下降，以及長期潮濕溫暖的皮膚環境。", "Candida albicans, commonly found in the oral cavity, gut, and on the skin; coexists harmlessly with the human body in most cases. Risk Factors: High-sugar and high-refined starch, repeated antibiotic use, weakened immunity, and persistently warm, moist skin environments.")],
     )
   ]
 }

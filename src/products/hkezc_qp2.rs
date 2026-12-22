@@ -96,9 +96,9 @@ mod tests {
         inputs.insert("production".into(), true.into_value());
         inputs.insert("input_json".into(), Bytes::new(SAMPLE.as_bytes().to_vec()).into_value());
         let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
-        let document: typst::layout::PagedDocument =
-            engine.compile_with_input(inputs).output.unwrap();
-        assert_eq!(document.pages.len(), 13);
-        assert!(typst_pdf::pdf(&document, &Default::default()).is_ok());
+        let document = engine.compile_with_input(inputs).output.unwrap();
+        let pdf = typst_pdf::pdf(&document, &Default::default()).unwrap();
+        assert!(!pdf.is_empty());
+        assert_eq!(document.pages().len(), 13);
     }
 }

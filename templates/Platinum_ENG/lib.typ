@@ -1,8 +1,9 @@
 #import "@preview/hydra:0.6.3": anchor, hydra
 #import "@preview/oxifmt:1.0.0": strfmt
-#import "@preview/zero:0.7.1": num, set-round
+#import "@preview/sigfig:0.1.0": round
+#import "@preview/zero:0.7.1": num
 
-#let numfmt(x, e-notation: false, display-zero: [Not detected], precision: none) = {
+#let numfmt(x, e-notation: false, display-zero: [Not detected], precision: 3) = {
   if x == 0 and display-zero != none {
     display-zero
   } else if e-notation {
@@ -16,7 +17,7 @@
     }
     s
   } else if precision != none {
-    [#num(round: (pad: false, precision: precision), group: (separator: none), x)]
+    [#float(round(x, 3))]
   } else {
     [#x]
   }

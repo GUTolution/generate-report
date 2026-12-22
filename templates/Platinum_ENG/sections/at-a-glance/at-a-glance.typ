@@ -43,46 +43,63 @@
     "firmicutes",
   )
   #let colors = (green, yellow.darken(5%), red).map(color => color.transparentize(50%))
-  #box(
-    width: 100%,
-    height: 40%,
-  )[
-    #let dist = 2.85cm
-    #for (i, bacteria) in bacteria-list.enumerate() {
-      let theta = i * 60 * 1deg
-      let x = dist * calc.sin(theta)
-      let y = -dist * calc.cos(theta)
-      place(center + horizon, dx: x, dy: y, polygon.regular(vertices: 6, size: 85pt, stroke: 2.5pt, fill: colors.at(
-        report.at_a_glance.at(bacteria) - 1,
-      )))
-    }
-    #place(center + horizon, polygon.regular(vertices: 6, size: 85pt, stroke: 2.5pt))
-    #place(center + horizon, dx: 0cm, dy: -4.7cm, text(fill: grey, size: 14pt)[*Bacteroidetes*])
-    #place(center + horizon, dx: 6cm, dy: -1.5cm, text(fill: grey, size: 14pt)[*Actinobacteria*])
-    #place(center + horizon, dx: 6.5cm, dy: 1.5cm, text(fill: grey, size: 14pt)[*Verrucomicrobiota*])
-    #place(center + horizon, dx: 0cm, dy: 4.7cm, text(fill: grey, size: 14pt)[*Mycoplasmatota*])
-    #place(center + horizon, dx: -6.1cm, dy: 1.5cm, text(fill: grey, size: 14pt)[*Proteobacteria*])
-    #place(center + horizon, dx: -5.6cm, dy: -1.5cm, text(fill: grey, size: 14pt)[*Firmicutes*])
-    #place(center + horizon, dx: -1.9cm, dy: -4cm, image("images/arrow-left.png"))
-    #place(center + horizon, dx: -4.3cm, dy: -2.5cm, image("images/arrow-left-up.png"))
-    #place(top + left, dy: 0.4cm, dx: 0.8cm, box(
-      fill: primary-container.transparentize(40%),
-      width: 5.2cm,
-      inset: (y: 8pt, x: 5pt),
-      radius: 25pt,
-      align(center, text(size: 8.5pt)[Dominant fibre-fermenting phyla supporting SCFA production.]),
-    ))
-    #place(center + horizon, dx: -4cm, dy: 2.2cm, image("images/arrow-left-down.png"))
-    #place(bottom + left, dy: 0.2cm, dx: 0.2cm, box(
-      fill: primary-container.transparentize(40%),
-      width: 6.5cm,
-      inset: (y: 8pt, x: 8pt),
-      radius: 25pt,
-      align(center, text(
-        size: 8.5pt,
-      )[Elevated levels may indicate dysbiosis and increased abundance of Gram-negative bacteria capable of producing inflammatory endotoxins (LPS).]),
-    ))
-  ]
+  #box(width: 100%, height: 40%, {
+    box(
+      width: 85%,
+      height: 100%,
+      {
+        let dist = 2.85cm
+        for (i, bacteria) in bacteria-list.enumerate() {
+          let theta = i * 60 * 1deg
+          let x = dist * calc.sin(theta)
+          let y = -dist * calc.cos(theta)
+          place(center + horizon, dx: x, dy: y, polygon.regular(vertices: 6, size: 85pt, stroke: 2.5pt, fill: colors.at(
+            report.at_a_glance.at(bacteria).rating - 1,
+          )))
+        }
+        place(center + horizon, polygon.regular(vertices: 6, size: 85pt, stroke: 2.5pt))
+        place(center + horizon, dx: 0cm, dy: -4.7cm, text(fill: grey, size: 14pt)[*Bacteroidetes*])
+        place(center + horizon, dx: 5.5cm, dy: -3cm, text(fill: grey, size: 14pt)[*Actinobacteria*])
+        place(center + horizon, dx: 6cm, dy: 3cm, text(fill: grey, size: 14pt)[*Verrucomicrobiota*])
+        place(center + horizon, dx: 0cm, dy: 4.7cm, text(fill: grey, size: 14pt)[*Mycoplasmatota*])
+        place(center + horizon, dx: -6.1cm, dy: 1.5cm, text(fill: grey, size: 14pt)[*Proteobacteria*])
+        place(center + horizon, dx: -5.6cm, dy: -1.5cm, text(fill: grey, size: 14pt)[*Firmicutes*])
+        place(center + horizon, dx: -1.9cm, dy: -4cm, image("images/arrow-left.png"))
+        place(center + horizon, dx: -4.3cm, dy: -2.5cm, image("images/arrow-left-up.png"))
+        place(top + left, dy: 0.4cm, dx: -0.6cm, box(
+          fill: primary-container.transparentize(40%),
+          width: 5.2cm,
+          inset: (y: 8pt, x: 5pt),
+          radius: 25pt,
+          align(center, text(size: 8.5pt)[Dominant fibre-fermenting phyla supporting SCFA production.]),
+        ))
+        place(center + horizon, dx: -4cm, dy: 2.2cm, image("images/arrow-left-down.png"))
+        place(bottom + left, dy: 0.2cm, dx: -0.7cm, box(
+          fill: primary-container.transparentize(40%),
+          width: 6.5cm,
+          inset: (y: 8pt, x: 8pt),
+          radius: 25pt,
+          align(center, text(
+            size: 8.5pt,
+          )[Elevated levels may indicate dysbiosis and increased abundance of Gram-negative bacteria capable of producing inflammatory endotoxins (LPS).]),
+        ))
+      },
+    )
+    place(horizon + right, dx: 0.5cm, align(left, box(width: 34%, {
+      let bullet = circle(stroke: green + 2.5pt, radius: 0.31em)
+      set list(marker: bullet, marker-align: horizon + end)
+      [
+        #text(primary)[*PHYLUM RELATIVE ABUNDANCE*]\
+        - *Bacteroidetes #numfmt(report.at_a_glance.bacteroidetes.abundance)%*
+        - *Firmicutes #numfmt(report.at_a_glance.firmicutes.abundance)%*
+        - *Proteobacteria #numfmt(report.at_a_glance.proteobacteria.abundance)%*
+        - *Actinobacteria #numfmt(report.at_a_glance.actinobacteria.abundance)%*
+        - *Verrucomicrobiota #numfmt(report.at_a_glance.verrucomicrobiota.abundance)%*
+        - *Mycoplasmatota #numfmt(report.at_a_glance.mycoplasmatota.abundance)%*
+        - *F.:B. ratio #numfmt(report.at_a_glance.firmicutes.abundance / report.at_a_glance.bacteroidetes.abundance)*
+      ]
+    })))
+  })
   #v(0.5cm)
   #let magenta = rgb("e743a8")
   #let banana = rgb("ffde59")

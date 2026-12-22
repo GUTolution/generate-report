@@ -1,11 +1,13 @@
 #import "@preview/hydra:0.6.3": anchor, hydra
 #import "@preview/oxifmt:1.0.0": strfmt
+#import "@preview/sigfig:0.1.0": round
+#import "@preview/zero:0.7.1": num
 
-#let numfmt(num, e-notation: true, display-zero: [Not detected]) = {
-  if num == 0 and display-zero != none {
+#let numfmt(x, e-notation: false, display-zero: [Not detected], precision: 3) = {
+  if x == 0 and display-zero != none {
     display-zero
   } else if e-notation {
-    let s = strfmt("{:.2E}", num)
+    let s = strfmt("{:.2E}", x)
     if s.contains("E-") {
       let (s1, exponent) = s.split("E-")
       s = s1 + "E-" + strfmt("{:0>2}", int(s.split("E-").at(1)))
@@ -14,18 +16,20 @@
       s = s1 + "E+" + strfmt("{:0>2}", int(s.split("E").at(1)))
     }
     s
+  } else if precision != none {
+    [#float(round(x, 3))]
   } else {
-    strfmt("{:.2}", num)
+    [#x]
   }
 }
 
-#let rangefmt(range, e-notation: true) = {
+#let rangefmt(range) = {
   if range.lower == none {
-    [<#numfmt(range.upper, e-notation: e-notation)]
+    [<#range.upper]
   } else if range.upper == none {
-    [>#numfmt(range.lower, e-notation: e-notation)]
+    [>#range.lower]
   } else {
-    [#numfmt(range.lower, e-notation: e-notation) -- #numfmt(range.upper, e-notation: e-notation)]
+    [#range.lower -- #range.upper]
   }
 }
 

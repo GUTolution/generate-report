@@ -1,0 +1,68 @@
+{
+  "report": {
+    "id": "DEMO-REPORT-001",
+    "date": "2026-12-21"
+  },
+  "client": {
+    "name": "Demo Customer",
+    "gender": "Female",
+    "date_of_birth": "1995-06-15"
+  },
+  "sample": {
+    "id": "DEMO-SAMPLE-001",
+    "collected_date": "2026-12-18"
+  },
+  "harmful_bacteria": [
+    {
+      "name": "Escherichia coli",
+      "relative_abundance": 1
+    },
+    {
+      "name": "Staphylococcus aureus",
+      "relative_abundance": 2
+    },
+    {
+      "name": "Clostridioides difficile",
+      "relative_abundance": 3
+    },
+    {
+      "name": "Candida albicans",
+      "relative_abundance": 4
+    }
+  ],
+  "probiotics": [
+    {
+      "name": "Bifidobacterium breve",
+      "relative_abundance": 1
+    },
+    {
+      "name": "Lacticaseibacillus rhamnosus",
+      "relative_abundance": 2
+    },
+    {
+      "name": "Lacticaseibacillus paracasei",
+      "relative_abundance": 3
+    },
+    {
+      "name": "Lactiplantibacillus plantarum",
+      "relative_abundance": 4
+    },
+    {
+      "name": "Bifidobacterium animalis subsp. lactis",
+      "relative_abundance": 5
+    },
+    {
+      "name": "Bifidobacterium longum",
+      "relative_abundance": 1
+    },
+    {
+      "name": "Ligilactobacillus salivarius",
+      "relative_abundance": 2
+    },
+    {
+      "name": "Lactobacillus acidophilus",
+      "relative_abundance": 3
+    }
+  ],
+  "gut_microbiota_analysis_rating": 4
+}

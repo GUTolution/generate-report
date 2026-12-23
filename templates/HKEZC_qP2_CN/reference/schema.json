@@ -1,725 +1,134 @@
 {
-  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HKEZC_qP2 Input JSON Schema",
+  "type": "object",
+  "description": "Input for the qP2 allergy and eczema report. All documented fields require concrete values. Additional properties may be included for QC or review and are ignored by the report.",
   "properties": {
-    "schema_version": {
-      "const": "1.0"
-    },
     "report": {
+      "type": "object",
       "properties": {
         "id": {
-          "minLength": 1,
-          "maxLength": 64,
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string",
+          "description": "Report identifier, displayed on the cover."
         },
         "date": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "format": "date",
-          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Report issue date, displayed in the header. Format: YYYY-MM-DD."
         }
       },
       "required": [
         "id",
         "date"
-      ],
-      "additionalProperties": false,
-      "type": "object"
-    },
-    "client": {
-      "properties": {
-        "name": {
-          "minLength": 1,
-          "maxLength": 100,
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "gender": {
-          "enum": [
-            "Male",
-            "Female",
-            "Other",
-            "Unknown",
-            null
-          ]
-        },
-        "date_of_birth": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "date",
-          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
-        }
-      },
-      "required": [
-        "name",
-        "gender",
-        "date_of_birth"
-      ],
-      "additionalProperties": false,
-      "type": "object"
+      ]
     },
     "sample": {
+      "type": "object",
       "properties": {
         "id": {
-          "minLength": 1,
-          "maxLength": 64,
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string",
+          "description": "Sample identifier, displayed on the cover."
         },
         "collected_date": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "format": "date",
-          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Sample collection date, displayed on the cover and in the header. Format: YYYY-MM-DD."
         }
       },
       "required": [
         "id",
         "collected_date"
-      ],
-      "additionalProperties": false,
-      "type": "object"
+      ]
     },
-    "integrated_balance_rating": {
+    "client": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Patient full name, displayed on the cover and in the header."
+        },
+        "date_of_birth": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Patient date of birth. Format: YYYY-MM-DD."
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "Male",
+            "Female",
+            "Other"
+          ],
+          "description": "Patient gender, displayed as supplied."
+        }
+      },
+      "required": [
+        "name",
+        "date_of_birth",
+        "gender"
+      ]
+    },
+    "gut_microbiota_analysis_rating": {
+      "type": "integer",
+      "minimum": 1,
       "maximum": 5,
-      "type": [
-        "integer",
-        "null"
-      ],
-      "minimum": 1
+      "description": "Overall gut microbiota balance: 1 = severe imbalance; 2 = moderate imbalance; 3 = mild imbalance; 4 = generally balanced; 5 = well balanced."
     },
     "harmful_bacteria": {
-      "maxItems": 4,
-      "minItems": 4,
-      "items": {
-        "oneOf": [
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "HM1"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Escherichia coli"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "HM2"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Staphylococcus aureus"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "HM3"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Clostridioides difficile"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "HM4"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Candida albicans"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          }
-        ]
-      },
       "type": "array",
-      "allOf": [
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "HM1"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
+      "description": "Harmful microorganism results. The array index determines the displayed HM number, starting at HM1. See reference.json for the report panel.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "English scientific name. Chinese display names are supplied by i18n.yaml."
+          },
+          "relative_abundance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "1 = severely low; 2 = slightly low; 3 = balanced; 4 = slightly high; 5 = severely high. Used for the result arrow and interpretation label."
           }
         },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "HM2"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "HM3"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "HM4"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        }
-      ]
+        "required": [
+          "name",
+          "relative_abundance"
+        ]
+      }
     },
     "probiotics": {
-      "maxItems": 8,
-      "minItems": 8,
-      "items": {
-        "oneOf": [
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "P1"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Bifidobacterium breve"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "P2"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Lacticaseibacillus rhamnosus"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "P3"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Lacticaseibacillus paracasei"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "P4"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Lactiplantibacillus plantarum"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "P5"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Bifidobacterium animalis subsp. lactis"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "P6"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Bifidobacterium longum"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "P7"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Ligilactobacillus salivarius"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          },
-          {
-            "properties": {
-              "relative_abundance": {
-                "maximum": 5,
-                "type": [
-                  "integer",
-                  "null"
-                ],
-                "minimum": 1
-              },
-              "id": {
-                "const": "P8"
-              },
-              "name": {
-                "properties": {
-                  "en_HK": {
-                    "const": "Lactobacillus acidophilus"
-                  }
-                },
-                "required": [
-                  "en_HK"
-                ],
-                "additionalProperties": false,
-                "type": "object"
-              }
-            },
-            "required": [
-              "relative_abundance",
-              "id",
-              "name"
-            ],
-            "additionalProperties": false,
-            "type": "object"
-          }
-        ]
-      },
       "type": "array",
-      "allOf": [
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "P1"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
+      "description": "Probiotic results. The array index determines the displayed P number, starting at P1. See reference.json for the report panel.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "English scientific name. Chinese display names are supplied by i18n.yaml."
+          },
+          "relative_abundance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "1 = severely low; 2 = slightly low; 3 = balanced; 4 = slightly high; 5 = severely high. Used for the result arrow and interpretation label."
           }
         },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "P2"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "P3"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "P4"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "P5"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "P6"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "P7"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        },
-        {
-          "maxContains": 1,
-          "minContains": 1,
-          "contains": {
-            "properties": {
-              "id": {
-                "const": "P8"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
-          }
-        }
-      ]
+        "required": [
+          "name",
+          "relative_abundance"
+        ]
+      }
     }
   },
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "title": "HKEZC_qP2_CN Input JSON Schema",
   "required": [
-    "schema_version",
     "report",
-    "client",
     "sample",
-    "integrated_balance_rating",
+    "client",
+    "gut_microbiota_analysis_rating",
     "harmful_bacteria",
     "probiotics"
   ]

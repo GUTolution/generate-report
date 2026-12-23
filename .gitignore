@@ -1,8 +1,8 @@
 /target
 .DS_Store
 *.pdf
-reference/
-!templates/HKEZC_qP2_CN/reference/
-/templates/HKEZC_qP2_CN/reference/reference.json
+reference/*
+!reference/reference.json
+!reference/schema.json
 input/
 temp

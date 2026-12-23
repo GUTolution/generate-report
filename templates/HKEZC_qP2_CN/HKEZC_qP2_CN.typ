@@ -11,13 +11,27 @@
 
 #set document(title: [qP2 濕敏腸道菌檢測], author: "GUTolution")
 
-// The reference input demonstrates a complete report with fictional values.
+// Preview without inputs stays blank; production values come from the supplied JSON.
 #let production-input = sys.inputs.at("production", default: false)
 #let production = production-input == true or production-input == "true"
 #let report = if production {
   json(sys.inputs.at("input_json"))
 } else {
-  json("reference/reference.json")
+  let panel = json("reference/reference.json")
+  (
+    report: (:),
+    client: (:),
+    sample: (:),
+    gut_microbiota_analysis_rating: none,
+    harmful_bacteria: panel.harmful_bacteria.map(entry => (
+      name: entry.name,
+      relative_abundance: none,
+    )),
+    probiotics: panel.probiotics.map(entry => (
+      name: entry.name,
+      relative_abundance: none,
+    )),
+  )
 }
 
 #show: style

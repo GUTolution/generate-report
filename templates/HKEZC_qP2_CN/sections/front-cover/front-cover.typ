@@ -1,13 +1,17 @@
 #import "../../lib.typ": *
 
 #let front-cover(report) = page(
-  margin: (top: 40mm, x: 25mm, bottom: 18mm),
-  header: align(right, logos(height: 13mm)),
-  header-ascent: 12mm,
+  margin: (top: 98.12pt, left: 72pt, right: 72.525pt, bottom: 72pt),
+  header: none,
+  foreground: page-logos(cover: true),
+  header-ascent: 7mm,
 )[
   #title-bar(
     [qP2 濕敏腸道菌檢測],
     [qP2 Gut microbiome analysis for Allergy and Eczema],
+    height: 48pt,
+    size: 13pt,
+    pale: true,
   )
   #v(12mm)
   #text(fill: primary, size: 10pt, weight: 600)[報告資料]

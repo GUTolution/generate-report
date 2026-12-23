@@ -25,10 +25,14 @@
 #let introduction(report) = {
   page[
 
+    #v(18pt, weak: false)
     #part-title([第一部分：科學原理及檢測技術（共三部分）])
     #title-bar(
       [1.1 科學化了解腸道菌群],
       [A Scientific Understanding of Gut Microbiota],
+      height: 45pt,
+      size: 12pt,
+      pale: true,
     )
     #bilingual(
       "腸道內棲息着多種微生物，在消化、免疫系統、大腦功能、新陳代謝和疾病預防方面發揮著至關重要的作用。當菌叢失衡，腸道屏障、免疫調節及代謝功能可能同時受到影響，並有機會引發或加重濕疹、過敏等與免疫相關的健康問題。因此，精準找出腸道微生物菌叢的失衡狀況，是處理這些問題的關鍵第一步。
@@ -44,6 +48,9 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #title-bar(
       [1.2 qPCR（實時定量聚合酶鏈反應）技術],
       [qPCR (Quantitative polymerase chain reaction) technology],
+      height: 45pt,
+      size: 12pt,
+      pale: true,
     )
     #bilingual(
       "本檢測採用實時定量聚合酶鏈反應 (qPCR)，針對與腸道微生態平衡及皮膚免疫相關的特定菌種進行定量分析。整個流程以分子生物學上成熟且標準化的方法進行，結果直接對應所檢測的菌種，毋須經由模型推算或資料後處理。",
@@ -67,10 +74,16 @@ Thousands of species coexist in the gut, and each carries a different health imp
     )
     #v(1fr)
     #set text(size: 7pt)
-    #text(size: 7pt, weight: 600)[檢測方法與限制 / Test Method and Limitations]
+    #underline[檢測方法與限制 #linebreak() Test Method and Limitations]
     #v(1.5mm)
     #block(width: 100%)[
       #bilingual(
+        zh-size: 7pt,
+        en-size: 7pt,
+        zh-step: 9.26pt,
+        en-step: 9.26pt,
+        language-gap: 1pt,
+        after: 0pt,
         "本檢測採用 qPCR 技術檢測指定微生物的辨識基因，並不檢測毒素或毒力基因，亦不能確認微生物是否存活或其功能是否活躍。結果應結合症狀、病史及其他適當檢查作綜合解讀，不能單獨用於診斷感染。",
         "This test uses qPCR to detect identification genes of selected microorganisms. It does not test for toxins or virulence genes, nor can it confirm microbial viability or functional activity. Results should be interpreted alongside symptoms, medical history, and other appropriate investigations, and cannot be used alone to diagnose infection.",
       )
@@ -82,15 +95,25 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #title-bar(
       [1.3 【腸-腦-皮軸】的關係及針對處理濕疹及其他皮膚症狀之應用],
       [The role of the Gut–Brain–Skin Axis],
+      height: 45pt,
+      size: 12pt,
+      pale: true,
     )
     // Original composite artwork extracted unchanged from the Canva SVG export.
-    #align(center, image("images/gut-brain-skin-canva.jpg", width: 100%))
+    #v(5mm)
+    #align(center, image("images/gut-brain-skin-canva.jpg", width: 104.4%))
 
   ]
-  page[
+  page(margin: (top: 109.84pt, left: 72pt, right: 72.525pt, bottom: 72pt))[
 
-    #title-bar([1.4 通用益生菌的局限], [The Limitations of Generic Probiotics])
+    #title-bar(
+      [1.4 通用益生菌的局限],
+      [The Limitations of Generic Probiotics],
+      height: 42.75pt,
+      size: 12pt,
+    )
     #bilingual(
+      after: 15pt,
       "益生菌常被視為腸道健康的通用方案。然而，同一配方應用於不同個體，效果存在相當差異。益生菌能否有效定植腸道和產生預期代謝物，均受菌株特性及宿主腸道環境影響；腸道微生態具高度個體差異，故單一配方難以適用於所有人。",
       "Probiotic products are frequently presented as a general solution for gut health. Yet the same formulation produces variable outcomes across individuals. Effective colonisation and metabolite production depend on strain characteristics and the host's gut environment, and the microbiome is highly individualised; no single formulation suits all users.",
     )
@@ -98,8 +121,11 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #title-bar(
       [1.5 檢測【潛在有害菌】的價值],
       [The value of Potentially Harmful Microorganism],
+      height: 42.75pt,
+      size: 12pt,
     )
     #bilingual(
+      after: 15pt,
       "僅評估益生菌水平，不足以全面反映腸道微生態狀況。益生菌數量處於參考範圍，而潛在有害菌同時過度生長者，菌群仍屬失衡，腸道屏障及免疫調節功能可能持續受影響。在此情況下，單靠更換或增加益生菌，改善幅度通常有限。",
       "Assessing probiotics alone does not adequately reflect gut ecology. Where probiotic levels fall within the reference range while Potentially Harmful Microorganisms are overgrown, the community remains imbalanced and barrier and immune regulation may stay compromised. In such cases, substituting or increasing probiotics usually achieves limited improvement.",
     )
@@ -107,35 +133,58 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #title-bar(
       [1.6 精準益生菌的重要性],
       [The Importance of Precision Probiotics],
+      height: 42.75pt,
+      size: 12pt,
     )
     #bilingual(
+      after: 0pt,
       "精準益生菌旨在按個別腸道狀況選擇菌株，被視為提升益生菌應用效益、並延伸至皮膚相關健康管理的發展方向。其原理是透過針對腸道微生態的介入，支持菌群平衡，從而為皮膚狀況的管理提供支援；而可靠的定量檢測技術，正是實踐此方向的前提——唯有先確認菌群失衡的具體所在，菌株選擇與介入次序方具客觀依據。",
       "Precision probiotics aim to match strains to an individual's gut profile and are regarded as a means of improving probiotic utility in skin-related health management. The approach supports microbial balance through targeted gut intervention, and reliable quantitative testing is the prerequisite: only once the specific site of imbalance is identified can strain selection and the sequence of intervention be objectively justified.",
     )
     #v(2mm)
-    #block(width: 100%, fill: rgb("3c85c6"), inset: 3mm, align(center, text(
-      white,
-      size: 10pt,
-    )[
-      結論：先確立失衡所在，再制定針對性改善方向 #linebreak()
-      Identify the imbalance before defining a targeted action plan
-    ]))
+    #block(
+      width: 100%,
+      height: 48pt,
+      fill: rgb("3c85c6"),
+      stroke: black + 0.75pt,
+      inset: 3mm,
+      align(center, text(
+        white,
+        size: 10pt,
+      )[
+        結論：先確立失衡所在，再制定針對性改善方向 #linebreak()
+        Identify the imbalance before defining a targeted action plan
+      ]),
+    )
   ]
-  page[
+  page(margin: (top: 114.34pt, left: 72pt, right: 72.525pt, bottom: 72pt))[
 
     #title-bar(
       [1.7 本檢測關注兩類微生物],
       [Two Categories Covered by This Test],
+      height: 45pt,
+      size: 12pt,
+      pale: true,
     )
+    #set text(size: 12pt, fill: rgb("1a1a1a"))
     #bilingual(
-      "本專屬檢測組合專為關注濕疹及過敏的腸道健康需要而設計，以即時定量聚合酶鏈反應（qPCR）分析糞便樣本中的 12 個指定微生物目標，包括: 4 種潛在有害菌 及 8 種益生。透過了解這些菌種的數量及分佈，檢測可為評估與濕疹及過敏相關的腸道微生態提供參考，並協助專業人員因應個人情況，探討更有方向的飲食、生活習慣及營養管理。",
+      zh-size: 12pt,
+      en-size: 12pt,
+      zh-step: 15.87pt,
+      en-step: 15.87pt,
+      language-gap: 13.47pt,
+      paragraph-gap: 15.87pt,
+      "本專屬檢測組合專為關注濕疹及過敏的腸道健康需要而設計，以即時定量聚合酶鏈反應（qPCR）分析糞便樣本中的 12 個指定微生物目標，包括: 4 種潛在有害菌 及 8 種益生。
+
+透過了解這些菌種的數量及分佈，檢測可為評估與濕疹及過敏相關的腸道微生態提供參考，並協助專業人員因應個人情況，探討更有方向的飲食、生活習慣及營養管理。",
       "This exclusive test has been specifically designed to support gut health assessment in the context of eczema and allergies. Using quantitative polymerase chain reaction (qPCR), it analyses 12 selected microbial targets in a stool sample, including four potentially harmful bacteria and eight probiotic-associated bacteria. By providing information about the quantities and distribution of these microorganisms, the test offers insights into the gut microbiome in the context of eczema and allergies. It can also help practitioners explore more targeted dietary, lifestyle and nutritional approaches based on individual needs.",
     )
     #v(2mm)
+    #set text(size: 11pt, fill: black)
     #block(breakable: false)[
       #table(
         columns: (1fr, 1fr),
-        stroke: rule + 0.5pt,
+        stroke: black + 0.75pt,
         inset: 2mm,
         [#text(
             primary,
@@ -144,6 +193,12 @@ Thousands of species coexist in the gut, and each carries a different health imp
           )[潛在有害菌 #linebreak() Potentially Harmful Microorganisms] #v(
             2mm,
           ) #bilingual(
+            zh-size: 11pt,
+            en-size: 11pt,
+            zh-step: 12.65pt,
+            en-step: 12.65pt,
+            language-gap: 20pt,
+            after: 0pt,
             "腸道微生物菌叢中的致病細菌會破壞微生物平衡，導致感染、炎症及疾病。有害菌的主要來源包括受污染的食物和水、空氣中的病菌、接觸受感染的人或物體，以及環境中的污染物。它們能夠通過口腔、皮膚破損處或呼吸道等途徑進入人體，擾亂體內的微生物平衡，導致疾病。",
             "Pathogenic microorganisms within the gut microbiota can disrupt microbial balance, leading to infection, inflammation, and disease. Major sources of these harmful microbes include contaminated food and water, airborne pathogens, contact with infected individuals or contaminated surfaces, and environmental pollutants. They can enter the body through routes such as the oral cavity, broken skin, or the respiratory tract, disturbing internal microbial homeostasis and causing illness.",
           )],
@@ -152,6 +207,12 @@ Thousands of species coexist in the gut, and each carries a different health imp
             size: 10pt,
             weight: 600,
           )[益生菌 #linebreak() Probiotics] #v(2mm) #bilingual(
+            zh-size: 11pt,
+            en-size: 11pt,
+            zh-step: 12.65pt,
+            en-step: 12.65pt,
+            language-gap: 20pt,
+            after: 0pt,
             "益生菌是活的微生物，攝取足夠數量的益生菌可為宿主帶來健康益處。它們存在於發酵食品、膳食補充劑和特定乳製品中，透過與病原體抗爭、產生抗菌物質、調節免疫反應和強化腸道屏障等機制發揮作用。在飲食中包括富含益生菌的食物或補充劑，可以幫助消化系統健康，增強免疫系統，提高整體健康水平。",
             "Probiotics are live microorganisms that, when administered in adequate amounts, confer a health benefit on the host. Commonly found in fermented foods, dietary supplements, and certain dairy products, they exert their effects by competing with pathogens, producing antimicrobial substances, modulating immune responses, and strengthening the intestinal barrier. Incorporating probiotic-rich foods or supplements into the diet supports digestive health, enhances immune function, and promotes overall well-being.",
           )],

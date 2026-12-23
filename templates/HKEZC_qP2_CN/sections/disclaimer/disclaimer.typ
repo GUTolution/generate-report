@@ -1,24 +1,30 @@
 #import "../../lib.typ": *
 
 #let disclaimer-item(zh, en) = {
-  grid(
+  pad(left: 6mm, grid(
     columns: (4mm, 1fr),
     column-gutter: 2mm,
     [•], [#zh],
-  )
+  ))
   v(1mm)
-  pad(left: 6mm, grid(
+  pad(left: 18mm, grid(
     columns: (4mm, 1fr),
     column-gutter: 2mm,
     [◦], [#en],
   ))
-  v(2mm)
+  v(4mm)
 }
 
-#let disclaimer(report) = page[
+#let disclaimer(report) = page(margin: (
+  top: 125.49pt,
+  left: 72pt,
+  right: 72.525pt,
+  bottom: 72pt,
+))[
   #title-bar([免責聲明、風險及檢測限制], [Disclaimer, Risks, and Limitations])
   #set text(size: 8pt, fill: primary)
-  #set par(leading: 0.55em, spacing: 0.5em)
+  #set text(top-edge: 0.8em, bottom-edge: 0.2em)
+  #set par(leading: 4.18pt, spacing: 0pt)
   #block(above: 3mm, below: 4mm)[
     1. 免責聲明與重要說明｜Disclaimer & Important Notes
   ]

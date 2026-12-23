@@ -1,0 +1,52 @@
+use std::path::PathBuf;
+
+use typst::foundations::Dict;
+
+use crate::{
+    deliverable::DeliverablePackage,
+    deliverables::typst_pdf::{TypstPdf, build_engine},
+    product::Product,
+};
+
+pub struct HkezcQp2 {
+    pub input_json: PathBuf,
+    pub template_display_name: String,
+}
+
+impl Product for HkezcQp2 {
+    fn deliverables(&self) -> DeliverablePackage {
+        DeliverablePackage(vec![Box::new(TypstPdf {
+            input_json: self.input_json.clone(),
+            engine: build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN"),
+            args: Dict::new(),
+            template_display_name: self.template_display_name.clone(),
+        })])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use typst::foundations::{Bytes, IntoValue};
+
+    #[test]
+    fn embedded_engine_renders_reference_input() {
+        let mut inputs = Dict::new();
+        inputs.insert("production".into(), true.into_value());
+        inputs.insert(
+            "input_json".into(),
+            Bytes::new(
+                include_bytes!("../../templates/HKEZC_qP2_CN/reference/reference.json").to_vec(),
+            )
+            .into_value(),
+        );
+        let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
+        let document = engine.compile_with_input(inputs).output.unwrap();
+        assert!(
+            !typst_pdf::pdf(&document, &Default::default())
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(document.pages().len(), 15);
+    }
+}

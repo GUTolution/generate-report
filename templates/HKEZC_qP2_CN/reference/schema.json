@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HKEZC_qP2 Input JSON Schema",
+  "type": "object",
+  "description": "Input for the qP2 allergy and eczema report. All documented fields require concrete values. Additional properties may be included for QC or review and are ignored by the report.",
+  "properties": {
+    "report": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Report identifier, displayed on the cover."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Report issue date, displayed in the header. Format: YYYY-MM-DD."
+        }
+      },
+      "required": [
+        "id",
+        "date"
+      ]
+    },
+    "sample": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Sample identifier, displayed on the cover."
+        },
+        "collected_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Sample collection date, displayed on the cover and in the header. Format: YYYY-MM-DD."
+        }
+      },
+      "required": [
+        "id",
+        "collected_date"
+      ]
+    },
+    "client": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Patient full name, displayed on the cover and in the header."
+        },
+        "date_of_birth": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Patient date of birth. Format: YYYY-MM-DD."
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "Male",
+            "Female",
+            "Other"
+          ],
+          "description": "Patient gender, displayed as supplied."
+        }
+      },
+      "required": [
+        "name",
+        "date_of_birth",
+        "gender"
+      ]
+    },
+    "gut_microbiota_analysis_rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Overall gut microbiota balance: 1 = severe imbalance; 2 = moderate imbalance; 3 = mild imbalance; 4 = generally balanced; 5 = well balanced."
+    },
+    "harmful_bacteria": {
+      "type": "array",
+      "description": "Harmful microorganism results. The array index determines the displayed HM number, starting at HM1. See reference.json for the report panel.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "English scientific name. Chinese display names are supplied by i18n.yaml."
+          },
+          "relative_abundance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "1 = severely low; 2 = slightly low; 3 = balanced; 4 = slightly high; 5 = severely high. Used for the result arrow and interpretation label."
+          }
+        },
+        "required": [
+          "name",
+          "relative_abundance"
+        ]
+      }
+    },
+    "probiotics": {
+      "type": "array",
+      "description": "Probiotic results. The array index determines the displayed P number, starting at P1. See reference.json for the report panel.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "English scientific name. Chinese display names are supplied by i18n.yaml."
+          },
+          "relative_abundance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "1 = severely low; 2 = slightly low; 3 = balanced; 4 = slightly high; 5 = severely high. Used for the result arrow and interpretation label."
+          }
+        },
+        "required": [
+          "name",
+          "relative_abundance"
+        ]
+      }
+    }
+  },
+  "required": [
+    "report",
+    "sample",
+    "client",
+    "gut_microbiota_analysis_rating",
+    "harmful_bacteria",
+    "probiotics"
+  ]
+}

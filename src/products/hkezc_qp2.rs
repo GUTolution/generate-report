@@ -27,10 +27,7 @@ impl Product for HkezcQp2 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use typst::{
-        foundations::{Bytes, IntoValue},
-        layout::PagedDocument,
-    };
+    use typst::foundations::{Bytes, IntoValue};
 
     const REFERENCE_JSON: &[u8] =
         include_bytes!("../../templates/HKEZC_qP2_CN/reference/reference.json");
@@ -42,25 +39,25 @@ mod tests {
         inputs
     }
 
+    fn render_page_count(inputs: Dict) -> anyhow::Result<usize> {
+        let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
+        let document = engine.compile_with_input(inputs).output?;
+        let pdf = typst_pdf::pdf(&document, &Default::default()).unwrap();
+        assert!(!pdf.is_empty());
+        Ok(document.pages().len())
+    }
+
     #[test]
     fn embedded_engine_renders_reference_input() {
-        let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
-        let document = engine
-            .compile_with_input::<_, PagedDocument>(production_inputs(REFERENCE_JSON))
-            .output
-            .unwrap();
-        assert!(
-            !typst_pdf::pdf(&document, &Default::default())
-                .unwrap()
-                .is_empty()
+        assert_eq!(
+            render_page_count(production_inputs(REFERENCE_JSON)).unwrap(),
+            15
         );
-        assert_eq!(document.pages().len(), 15);
     }
 
     #[test]
     fn embedded_engine_rejects_missing_required_fields() {
         let reference = std::str::from_utf8(REFERENCE_JSON).unwrap();
-        let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
         for field in [
             "report",
             "client",
@@ -83,10 +80,7 @@ mod tests {
             );
             assert_ne!(missing, reference, "Fixture must contain {field}");
             assert!(
-                engine
-                    .compile_with_input::<_, PagedDocument>(production_inputs(missing.as_bytes()))
-                    .output
-                    .is_err(),
+                render_page_count(production_inputs(missing.as_bytes())).is_err(),
                 "A missing required field must reject the report: {field}",
             );
         }
@@ -94,11 +88,6 @@ mod tests {
 
     #[test]
     fn embedded_engine_renders_development_preview() {
-        let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
-        let document = engine
-            .compile_with_input::<_, PagedDocument>(Dict::new())
-            .output
-            .unwrap();
-        assert_eq!(document.pages().len(), 15);
+        assert_eq!(render_page_count(Dict::new()).unwrap(), 15);
     }
 }

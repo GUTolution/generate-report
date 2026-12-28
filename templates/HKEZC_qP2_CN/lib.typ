@@ -1,5 +1,5 @@
-// Shared styles for the qP2 Canva layout. Imported report values remain unfilled.
-#import "sections/report-data.typ": date, display, field
+// Shared styles for the qP2 report.
+#import "sections/report-data.typ": date, display
 #let translations = yaml("i18n.yaml")
 #let organism-zh(name) = translations.at(name).zh_HK
 #let primary = rgb("45818e")
@@ -11,39 +11,12 @@
 #let date-format = "[day]/[month]/[year]"
 #let to-date(s) = toml(bytes("date = " + s)).date
 
-// Original square logo artwork and measured page coordinates from the Final PDF.
-#let page-logos(cover: false) = {
-  if cover {
-    place(top + left, dx: 446.03pt, dy: 29.85pt, image(
-      "images/canva-gutolution-logo.png",
-      width: 48pt,
-      height: 48pt,
-    ))
-    place(top + left, dx: 497.03pt, dy: 29.85pt, image(
-      "images/canva-hkezc-cover-logo.png",
-      width: 48pt,
-      height: 48pt,
-    ))
-  } else {
-    place(top + left, dx: 442.77pt, dy: 40.12pt, image(
-      "images/canva-gutolution-logo.png",
-      width: 37.72pt,
-      height: 37.72pt,
-    ))
-    place(top + left, dx: 493.77pt, dy: 41.85pt, image(
-      "images/canva-hkezc-logo.png",
-      width: 36pt,
-      height: 36pt,
-    ))
-  }
-}
-
 #let style(body) = {
   set text(
-    font: ("Arial", "MS PGothic", "Noto Sans HK"),
+    font: ("Inter", "Noto Sans HK"),
     size: 11pt,
     fill: ink,
-    weight: 400,
+    weight: 450,
     lang: "zh",
     region: "hk",
   )
@@ -56,7 +29,7 @@
 #let title-bar(
   zh,
   en,
-  height: 36.75pt,
+  height: 12.965mm,
   size: 11pt,
   pale: false,
   gap: 16pt,
@@ -69,7 +42,7 @@
   above: 0pt,
   below: gap,
   align(horizon, text(fill: white, size: size, weight: 650)[
-    #zh #linebreak() #en
+    #zh \ #en
   ]),
 )
 #let part-title(zh, compact: false) = block(
@@ -78,7 +51,7 @@
   text(
     fill: primary,
     size: 13pt,
-    weight: 400,
+    weight: 500,
     zh,
   ),
 )
@@ -98,60 +71,48 @@
 
 #let header-label(body) = text(fill: rgb("045b5b"), body)
 
-#let page-header(report) = block(height: 57pt)[
-  #grid(
-    columns: (1fr, auto),
-    column-gutter: 3mm,
-    align: top,
-    text(size: 7pt, fill: black)[
-      #grid(
-        columns: (0.8fr, 1fr, 1.7fr),
-        column-gutter: 2mm,
-        row-gutter: 1.5mm,
-        [#display(field(field(report, "client"), "name"))],
-        [#header-label[出生日期 DOB:] #date(field(
-            field(report, "client"),
-            "date_of_birth",
-          ))],
-        [#header-label[收集日期 Date of Collection:] #date(field(
-            field(report, "sample"),
-            "collected_date",
-          ))],
+// Header height follows the body margin so every page uses the same logo positions.
+#let page-header(report) = context block(
+  height: page.margin.top - 5mm - 14.15mm,
+)[
+  #place(top + left, dx: 130.80mm, image(
+    "images/canva-gutolution-logo.png",
+    width: 13.31mm,
+  ))
+  #place(top + left, dx: 148.79mm, dy: 0.61mm, image(
+    "images/canva-hkezc-logo.png",
+    width: 12.7mm,
+  ))
+  #place(top + left, dy: 5.25mm, block(width: 125mm)[
+    #set text(size: 7pt, fill: black)
+    #grid(
+      columns: (0.8fr, 1fr, 1.7fr),
+      column-gutter: 2mm,
+      row-gutter: 1.5mm,
+      [#display(report.client.name)],
+      [#header-label[出生日期 DOB:] #date(report.client.date_of_birth)],
+      [#header-label[收集日期 Date of Collection:] #date(
+          report.sample.collected_date,
+        )],
 
-        [],
-        [#header-label[性別 Gender:] #display(field(
-            field(report, "client"),
-            "gender",
-          ))],
-        [#header-label[報告日期 Report Date:] #date(field(
-            field(report, "report"),
-            "date",
-          ))],
-      )
-    ],
-    box(width: 90pt, height: 36pt),
-  )
-  #place(top + left, dy: 27pt, text(
-    size: 10pt,
-    fill: primary,
-    weight: 600,
-  )[qP2 濕敏腸道菌檢測  qP2 Gut microbiome analysis for Allergy and Eczema])
+      [],
+      [#header-label[性別 Gender:] #display(report.client.gender)],
+      [#header-label[報告日期 Report Date:] #date(report.report.date)],
+    )
+  ])
+  #place(top + left, dy: 14.78mm, text(size: 10pt, fill: primary, weight: 600)[
+    qP2 濕敏腸道菌檢測  qP2 Gut microbiome analysis for Allergy and Eczema
+  ])
 ]
 #let page-footer = align(right, context text(
+  fill: black,
   size: 10pt,
 )[Page #counter(page).display() / #counter(page).final().at(0)])
 #let page-style(report) = body => {
   set page(
     paper: "a4",
-    margin: (top: 111.34pt, left: 72pt, right: 72.525pt, bottom: 72pt),
-    header: none,
-    foreground: {
-      page-logos()
-      place(top + left, dx: 72pt, dy: 55pt, block(
-        width: 450.75pt,
-        page-header(report),
-      ))
-    },
+    margin: (top: 39.278mm, left: 25.4mm, right: 25.585mm, bottom: 25.4mm),
+    header: page-header(report),
     header-ascent: 5mm,
     footer: page-footer,
     footer-descent: 12mm,
@@ -197,20 +158,31 @@
     fill: color,
   )),
 )
-#let balance-bar = grid(
-  columns: (1fr,) * 5, align: center,
-  ..range(5).map(i => block(
-    width: 100%,
-    height: 18.5mm,
-    inset: (x: 1mm, y: 2mm),
-    fill: balance-colors.at(i),
-    align(center + horizon, text(size: 12pt, fill: white, weight: 600)[
-      #balance-labels.at(i) #linebreak() #text(
-        size: 11pt,
-        balance-english.at(i),
-      )
-    ]),
-  )),
+#let result-arrow(size: 3mm) = polygon(
+  (0pt, 0pt),
+  (size, 0pt),
+  (size / 2, size * 0.65),
+  stroke: none,
+  fill: gradient.linear(rgb("64747a"), rgb("e2e7e8"), angle: 90deg),
+)
+
+// Keep the marker and the bordered scale in one layout, with a fixed small gap.
+#let balance-slider(rating) = table(
+  columns: (1fr,) * 5,
+  rows: (auto, 18.5mm),
+  row-gutter: 0.5mm,
+  stroke: (x, y) => if y == 1 { black + 0.75pt },
+  fill: (x, y) => if y == 1 { balance-colors.at(x) },
+  inset: (x, y) => if y == 1 { (x: 1mm, y: 2mm) } else { 0pt },
+  align: center + horizon,
+  ..range(5).map(i => if rating == i + 1 {
+    result-arrow(size: 5mm)
+  } else {
+    []
+  }),
+  ..range(5).map(i => text(size: 12pt, fill: white, weight: 600)[
+    #balance-labels.at(i) \ #text(size: 11pt, balance-english.at(i))
+  ]),
 )
 
 // Explicit text edges keep baseline spacing stable across mixed Latin/CJK fonts.
@@ -232,7 +204,7 @@
       block(above: 0pt, below: 0pt)[#for (i, line) in (
         part.split("\n").enumerate()
       ) {
-        if i > 0 { linebreak() }
+        if i > 0 { [\ ] }
         line
       }]
     }

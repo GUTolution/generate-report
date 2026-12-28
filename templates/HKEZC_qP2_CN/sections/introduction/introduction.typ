@@ -1,27 +1,6 @@
 #import "../../lib.typ": *
 
 
-// Hanging bullet, coloured Chinese lead-in, and aligned English explanation.
-#let qpcr-point(label, zh, en) = block(
-  breakable: false,
-  above: 0pt,
-  below: 0pt,
-)[
-  #pad(left: 6mm)[
-    #grid(
-      columns: (4mm, 1fr),
-      column-gutter: 2mm,
-      [•],
-      [
-        #text(fill: primary)[#label]#zh
-        #v(1.5mm, weak: false)
-        #en
-      ],
-    )
-  ]
-  #v(8mm, weak: false)
-]
-
 #let introduction(report) = {
   page[
 
@@ -30,7 +9,7 @@
     #title-bar(
       [1.1 科學化了解腸道菌群],
       [A Scientific Understanding of Gut Microbiota],
-      height: 45pt,
+      height: 15.875mm,
       size: 12pt,
       pale: true,
     )
@@ -48,7 +27,7 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #title-bar(
       [1.2 qPCR（實時定量聚合酶鏈反應）技術],
       [qPCR (Quantitative polymerase chain reaction) technology],
-      height: 45pt,
+      height: 15.875mm,
       size: 12pt,
       pale: true,
     )
@@ -57,24 +36,24 @@ Thousands of species coexist in the gut, and each carries a different health imp
       "This test uses Quantitative polymerase chain reaction (qPCR) to quantify a defined panel of bacterial and fungal targets relevant to gut microbial balance and skin immunity. The workflow is a mature, standardised molecular method, and each result corresponds directly to the organism tested, without modelling or post-hoc data inference.",
     )
     #v(3mm, weak: false)
-    #qpcr-point(
-      [高特異性：],
-      [每一菌種以特定引子偵測，訊號直接對應目標菌種，減少交叉反應造成的誤差。],
-      [High specificity: each organism is detected by dedicated primers to minimize errors caused by cross-reactivity.],
-    )
-    #qpcr-point(
-      [定量、可比較：],
-      [同一檢測平台下，不同時間點的結果可直接前後對比，適合療程及生活習慣介入的前後追蹤。],
-      [Quantitative and comparable: results are directly comparable over time on the same platform, supporting before-and-after monitoring.],
-    )
-    #qpcr-point(
-      [結果穩定、可重複：],
-      [不受分析模型或資料庫版本更新影響，避免同一份樣本在不同時間得出不一致的結論。],
-      [Stable and reproducible: results are not affected by updates to analytical models or reference databases.],
-    )
+    #block[
+      #set list(marker: [•], indent: 6mm, body-indent: 6mm, spacing: 8mm)
+      #set par(spacing: 1.5mm)
+      - #text(fill: primary)[高特異性：]每一菌種以特定引子偵測，訊號直接對應目標菌種，減少交叉反應造成的誤差。
+
+        High specificity: each organism is detected by dedicated primers to minimize errors caused by cross-reactivity.
+
+      - #text(fill: primary)[定量、可比較：]同一檢測平台下，不同時間點的結果可直接前後對比，適合療程及生活習慣介入的前後追蹤。
+
+        Quantitative and comparable: results are directly comparable over time on the same platform, supporting before-and-after monitoring.
+
+      - #text(fill: primary)[結果穩定、可重複：]不受分析模型或資料庫版本更新影響，避免同一份樣本在不同時間得出不一致的結論。
+
+        Stable and reproducible: results are not affected by updates to analytical models or reference databases.
+    ]
     #v(1fr)
     #set text(size: 7pt)
-    #underline[檢測方法與限制 #linebreak() Test Method and Limitations]
+    #underline[檢測方法與限制 \ Test Method and Limitations]
     #v(1.5mm)
     #block(width: 100%)[
       #bilingual(
@@ -95,7 +74,7 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #title-bar(
       [1.3 【腸-腦-皮軸】的關係及針對處理濕疹及其他皮膚症狀之應用],
       [The role of the Gut–Brain–Skin Axis],
-      height: 45pt,
+      height: 15.875mm,
       size: 12pt,
       pale: true,
     )
@@ -104,16 +83,17 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #align(center, image("images/gut-brain-skin-canva.jpg", width: 104.4%))
 
   ]
-  page(margin: (top: 109.84pt, left: 72pt, right: 72.525pt, bottom: 72pt))[
+  page(margin: (top: 38.749mm, left: 25.4mm, right: 25.585mm, bottom: 25.4mm))[
 
     #title-bar(
       [1.4 通用益生菌的局限],
       [The Limitations of Generic Probiotics],
-      height: 42.75pt,
+      height: 15.081mm,
+      gap: 12pt,
       size: 12pt,
     )
     #bilingual(
-      after: 15pt,
+      after: 12pt,
       "益生菌常被視為腸道健康的通用方案。然而，同一配方應用於不同個體，效果存在相當差異。益生菌能否有效定植腸道和產生預期代謝物，均受菌株特性及宿主腸道環境影響；腸道微生態具高度個體差異，故單一配方難以適用於所有人。",
       "Probiotic products are frequently presented as a general solution for gut health. Yet the same formulation produces variable outcomes across individuals. Effective colonisation and metabolite production depend on strain characteristics and the host's gut environment, and the microbiome is highly individualised; no single formulation suits all users.",
     )
@@ -121,11 +101,12 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #title-bar(
       [1.5 檢測【潛在有害菌】的價值],
       [The value of Potentially Harmful Microorganism],
-      height: 42.75pt,
+      height: 15.081mm,
+      gap: 12pt,
       size: 12pt,
     )
     #bilingual(
-      after: 15pt,
+      after: 12pt,
       "僅評估益生菌水平，不足以全面反映腸道微生態狀況。益生菌數量處於參考範圍，而潛在有害菌同時過度生長者，菌群仍屬失衡，腸道屏障及免疫調節功能可能持續受影響。在此情況下，單靠更換或增加益生菌，改善幅度通常有限。",
       "Assessing probiotics alone does not adequately reflect gut ecology. Where probiotic levels fall within the reference range while Potentially Harmful Microorganisms are overgrown, the community remains imbalanced and barrier and immune regulation may stay compromised. In such cases, substituting or increasing probiotics usually achieves limited improvement.",
     )
@@ -133,7 +114,8 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #title-bar(
       [1.6 精準益生菌的重要性],
       [The Importance of Precision Probiotics],
-      height: 42.75pt,
+      height: 15.081mm,
+      gap: 12pt,
       size: 12pt,
     )
     #bilingual(
@@ -144,7 +126,8 @@ Thousands of species coexist in the gut, and each carries a different health imp
     #v(2mm)
     #block(
       width: 100%,
-      height: 48pt,
+      height: 16.933mm,
+      breakable: false,
       fill: rgb("3c85c6"),
       stroke: black + 0.75pt,
       inset: 3mm,
@@ -152,17 +135,17 @@ Thousands of species coexist in the gut, and each carries a different health imp
         white,
         size: 10pt,
       )[
-        結論：先確立失衡所在，再制定針對性改善方向 #linebreak()
+        結論：先確立失衡所在，再制定針對性改善方向 \
         Identify the imbalance before defining a targeted action plan
       ]),
     )
   ]
-  page(margin: (top: 114.34pt, left: 72pt, right: 72.525pt, bottom: 72pt))[
+  page(margin: (top: 40.337mm, left: 25.4mm, right: 25.585mm, bottom: 25.4mm))[
 
     #title-bar(
       [1.7 本檢測關注兩類微生物],
       [Two Categories Covered by This Test],
-      height: 45pt,
+      height: 15.875mm,
       size: 12pt,
       pale: true,
     )
@@ -190,7 +173,7 @@ Thousands of species coexist in the gut, and each carries a different health imp
             primary,
             size: 10pt,
             weight: 600,
-          )[潛在有害菌 #linebreak() Potentially Harmful Microorganisms] #v(
+          )[潛在有害菌 \ Potentially Harmful Microorganisms] #v(
             2mm,
           ) #bilingual(
             zh-size: 11pt,
@@ -206,7 +189,7 @@ Thousands of species coexist in the gut, and each carries a different health imp
             primary,
             size: 10pt,
             weight: 600,
-          )[益生菌 #linebreak() Probiotics] #v(2mm) #bilingual(
+          )[益生菌 \ Probiotics] #v(2mm) #bilingual(
             zh-size: 11pt,
             en-size: 11pt,
             zh-step: 12.65pt,

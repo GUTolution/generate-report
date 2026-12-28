@@ -11,27 +11,12 @@
 
 #set document(title: [qP2 濕敏腸道菌檢測], author: "GUTolution")
 
-// Preview without inputs stays blank; production values come from the supplied JSON.
-#let production-input = sys.inputs.at("production", default: false)
-#let production = production-input == true or production-input == "true"
+// Development previews use fictional data to expose layout overflow.
+#let production = sys.inputs.at("production", default: false)
 #let report = if production {
   json(sys.inputs.at("input_json"))
 } else {
-  let panel = json("reference/reference.json")
-  (
-    report: (:),
-    client: (:),
-    sample: (:),
-    gut_microbiota_analysis_rating: none,
-    harmful_bacteria: panel.harmful_bacteria.map(entry => (
-      name: entry.name,
-      relative_abundance: none,
-    )),
-    probiotics: panel.probiotics.map(entry => (
-      name: entry.name,
-      relative_abundance: none,
-    )),
-  )
+  json("reference/reference.json")
 }
 
 #show: style

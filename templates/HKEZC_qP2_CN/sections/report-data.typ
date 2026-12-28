@@ -1,17 +1,7 @@
-// Input values are supplied by the report JSON; null leaves the template blank.
-#let field(record, key) = if type(record) == dictionary {
-  record.at(key, default: none)
-} else {
-  none
-}
-#let display(value) = if value == none { [] } else { str(value) }
-#let date(value) = if value == none {
-  []
-} else {
+// Required values are accessed directly so missing input fields fail compilation.
+#let display(value) = str(value)
+#let date(value) = {
   let pieces = value.split("-")
-  if pieces.len() == 3 {
-    pieces.at(2) + "/" + pieces.at(1) + "/" + pieces.at(0)
-  } else {
-    value
-  }
+  assert(pieces.len() == 3, message: "Expected an ISO date (YYYY-MM-DD)")
+  pieces.at(2) + "/" + pieces.at(1) + "/" + pieces.at(0)
 }

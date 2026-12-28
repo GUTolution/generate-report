@@ -27,7 +27,10 @@ impl Product for HkezcQp2 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use typst::foundations::{Bytes, IntoValue};
+    use typst::{
+        foundations::{Bytes, IntoValue},
+        layout::PagedDocument,
+    };
 
     const REFERENCE_JSON: &[u8] =
         include_bytes!("../../templates/HKEZC_qP2_CN/reference/reference.json");
@@ -43,7 +46,7 @@ mod tests {
     fn embedded_engine_renders_reference_input() {
         let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
         let document = engine
-            .compile_with_input(production_inputs(REFERENCE_JSON))
+            .compile_with_input::<_, PagedDocument>(production_inputs(REFERENCE_JSON))
             .output
             .unwrap();
         assert!(
@@ -81,7 +84,7 @@ mod tests {
             assert_ne!(missing, reference, "Fixture must contain {field}");
             assert!(
                 engine
-                    .compile_with_input(production_inputs(missing.as_bytes()))
+                    .compile_with_input::<_, PagedDocument>(production_inputs(missing.as_bytes()))
                     .output
                     .is_err(),
                 "A missing required field must reject the report: {field}",
@@ -92,7 +95,10 @@ mod tests {
     #[test]
     fn embedded_engine_renders_development_preview() {
         let engine = build_engine("HKEZC_qP2_CN", "HKEZC_qP2_CN");
-        let document = engine.compile_with_input(Dict::new()).output.unwrap();
+        let document = engine
+            .compile_with_input::<_, PagedDocument>(Dict::new())
+            .output
+            .unwrap();
         assert_eq!(document.pages().len(), 15);
     }
 }

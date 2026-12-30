@@ -1,6 +1,8 @@
 /target
 .DS_Store
 *.pdf
-reference/
+reference/*
+!reference/reference.json
+!reference/schema.json
 input/
 temp

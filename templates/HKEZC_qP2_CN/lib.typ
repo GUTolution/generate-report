@@ -1,128 +1,171 @@
-#import "@preview/hydra:0.6.3": anchor, hydra
-#import "@preview/oxifmt:1.0.0": strfmt
-#import "@preview/cuti:0.4.0": cn-fakeitalic
-
-
+// Shared styles for the qP2 report.
+#let translations = yaml("i18n.yaml")
+#let organism-zh(name) = translations.at(name).zh_HK
+#let primary = rgb("45818e")
+#let primary-container = rgb("f1f7f7")
+#let card-heading = rgb("dfe3e9")
+#let table-heading = primary.lighten(75%)
+#let body-muted = black.lighten(26%)
+#let conclusion-blue = rgb("3c85c6")
+#let ink = black
 #let date-format = "[day]/[month]/[year]"
 #let to-date(s) = toml(bytes("date = " + s)).date
-
-#let primary = rgb("073262")
-#let accent = rgb("f47a1f")
-#let light-accent = accent.lighten(40%)
-#let primary-container = rgb("f4f8fb")
-#let accent-container = light-accent.lighten(70%)
-
-#let accented(body) = text(fill: accent, body)
-#let light-accented(body) = text(fill: light-accent, body)
-
-#let accent-highlight(body) = highlight(top-edge: 1em, bottom-edge: -0.25em, fill: accent-container, body)
-#let gray-highlight(body) = highlight(top-edge: 1em, bottom-edge: -0.25em, fill: gray.lighten(40%), body)
-
-#let numfmt(num, display-zero: [Not detected]) = {
-  if num == 0 and display-zero != none {
-    display-zero
-  } else {
-    strfmt("{:.2}", num)
-  }
-}
-
-#let imu-blot-logo = {
-  set text(tracking: -0.3pt)
-  box(fill: primary, inset: 2.5pt)[#text(white)[IMU-Blot ]#accented[Plus]]
-}
-
-#let hexagons(size: 1.5cm, stroke: primary.lighten(25%) + 0.7pt, footer-version: false) = box(
-  width: size * if footer-version { 3.5 } else { 2.5 },
-  height: size * 1.75,
-  {
-    let hexagon = polygon.regular(vertices: 6, size: size, stroke: stroke)
-    place(left + top, hexagon)
-    place(left + top, dx: size, hexagon)
-    place(left + top, dx: size / 2, dy: size * 0.86667, hexagon)
-    place(left + top, dx: size * 1.5, dy: size * 0.86667, hexagon)
-    if footer-version {
-      place(left + top, dx: size * 2.5, dy: size * 0.86667, hexagon)
-    }
-  },
-)
+#let header-bottom = 34.278mm
 
 #let style(body) = {
-  show heading.where(level: 1): it => box(
-    fill: primary,
-    inset: (x: 0.5em, y: 0.7em),
-    width: 100%,
-    text(fill: white, size: 11.5pt, weight: "semibold", {
-      set par(leading: 1.1em)
-      it
-    }),
+  set text(
+    font: ("Inter", "Noto Sans HK"),
+    size: 11pt,
+    fill: ink,
+    weight: 450,
+    lang: "zh",
+    region: "hk",
   )
-  show heading.where(level: 2): set text(size: 15pt, fill: primary, weight: "semibold")
-  set text(size: 11pt, font: ("Inter", "Noto Sans HK"), weight: 450, features: ("cv05",), lang: "zh", region: "hk")
-  set underline(offset: 0.17em)
-  set par(justify: true)
-  show math.equation: set text(font: "Inter")
-  show ">=": math.gt.eq
-  show "<=": math.lt.eq
-  show link: set text(fill: blue)
-  show link: it => underline(it)
-  show emph: it => {
-    show regex("\p{Han}"): cn-fakeitalic
-    it
-  }
+  set smartquote(enabled: false)
+  set par(justify: false, leading: 0.59em, spacing: 0.8em)
+  set heading(numbering: "1.1")
+  show heading.where(level: 1): it => block(
+    above: 0pt,
+    below: if counter(heading).at(it.location()).first() == 1 {
+      24.75pt
+    } else {
+      5.3pt
+    },
+    text(fill: primary, size: 13pt, weight: 500)[
+      第#numbering("一", ..counter(heading).at(it.location()))部分：#it.body（共三部分）
+    ],
+  )
+  show heading.where(level: 2): it => block(
+    width: 100%,
+    height: 15mm,
+    fill: primary,
+    stroke: table-heading + 3pt,
+    inset: (x: 4pt, y: 0pt),
+    above: 0pt,
+    below: if it.at("label", default: none) == <gut-microbiota-analysis> {
+      2.2mm
+    } else {
+      12pt
+    },
+    align(horizon, text(fill: white, size: 12pt, weight: 650)[
+      #if it.numbering != none {
+        counter(heading).display(it.numbering)
+        h(0.35em)
+      }#it.body
+    ]),
+  )
   body
 }
 
-#let callout-box(stroke-width: 0.15cm, body) = box(
-  stroke: (left: accent + stroke-width),
-  inset: (x: 0.4cm, y: 0.1cm),
-  body,
-)
 
+// Patient information and logos share one flow layout.
 #let page-header(report) = {
-  set par(spacing: 0.8em)
-  callout-box(stroke-width: 0.08cm)[
-    #set par(spacing: 1.5em)
-    #set text(7pt, primary, weight: 450)
-    用戶姓名 User Name: *#report.client.name* #h(3em) 出生日期 DOB: *#report.client.date_of_birth.display(date-format)* #h(3em) 性別 Gender: *#report.client.gender* #h(3em) 報告編號 Report ID: *#report.report.id*
-
-    樣品編號 Sample ID: *#report.sample.id* #h(3em) 收集日期 Date of Collection: *#report.sample.collected_date.display(date-format)* #h(3em) 報告日期 Report Date: *#report.report.date.display(date-format)*
-  ]
-  line(length: 100%, stroke: primary-container.darken(20%))
-}
-
-#let page-footer = align(right, context [Page #counter(page).display() / #counter(page).final().at(0)])
-
-#let page-style(report) = {
-  let f(it) = {
-    set page(
-      paper: "a4",
-      header: page-header(report),
-      footer: page-footer,
-      margin: (top: 2.5cm, x: 13%, bottom: 2cm),
-    )
-    it
-  }
-
-  f
-}
-
-#let risk-slider(risk: 1) = {
-  let slider-index = 3 - risk
-  let risk-color-palette = (rgb("E06666"), rgb("E69138"), rgb("45818D"))
-  let slider-tab = rotate(180deg, polygon.regular(
-    vertices: 3,
-    size: 20pt,
-    stroke: none,
-    fill: risk-color-palette.at(slider-index),
-  ))
+  set text(size: 7pt, fill: black)
   table(
-    columns: (1fr,) * 3,
-    stroke: (x, y) => if y == 1 { black + 1pt } else { none },
-    inset: (x, y) => if y == 1 { (y: 8pt) } else { 0pt },
-    fill: (x, y) => if y == 1 { risk-color-palette.at(x) } else { none },
-    row-gutter: 3pt,
-    align: center + horizon,
-    ..range(3).map(i => if i == slider-index { slider-tab } else { none }),
-    text(white)[風險較高\ *High Risk*], text(white)[風險中等\ *Mild Risk*], text(white)[風險較小\ *Little Risk*],
+    columns: (0.8fr, 1fr, 1.7fr, 13.31mm, 12.7mm),
+    column-gutter: (2mm, 2mm, 4mm, 4.68mm),
+    rows: (auto, auto, auto),
+    row-gutter: 1.5mm,
+    stroke: none,
+    inset: 0pt,
+    align: horizon,
+    [#report.client.name],
+    [#text(fill: primary.darken(30%))[出生日期 DOB:] #to-date(
+        report.client.date_of_birth,
+      ).display(date-format)],
+    [#text(fill: primary.darken(30%))[收集日期 Date of Collection:] #to-date(
+        report.sample.collected_date,
+      ).display(date-format)],
+    table.cell(rowspan: 2, align: top)[#image(
+      "images/canva-gutolution-logo.png",
+      width: 13.31mm,
+    )],
+    table.cell(rowspan: 2, align: top)[#image(
+      "images/canva-hkezc-logo.png",
+      width: 12.7mm,
+    )],
+    [],
+    [#text(fill: primary.darken(30%))[性別 Gender:] #report.client.gender],
+    [#text(fill: primary.darken(30%))[報告日期 Report Date:] #to-date(
+        report.report.date,
+      ).display(date-format)],
+    table.cell(colspan: 5)[
+      #text(
+        size: 10pt,
+        fill: primary,
+        weight: 600,
+      )[qP2 濕敏腸道菌檢測 qP2 Gut microbiome analysis for Allergy and Eczema]
+    ],
   )
 }
+
+#let result-arrow(size: 3mm) = rotate(180deg, reflow: true, polygon.regular(
+  vertices: 3,
+  size: size,
+  stroke: none,
+  fill: gradient.linear(gray.lighten(80%), gray.darken(20%), angle: 90deg),
+))
+
+#let page-footer = align(right, context text(
+  fill: black,
+  size: 10pt,
+)[Page #counter(page).display() / #counter(page).final().at(0)])
+#let page-style(report) = body => {
+  set page(
+    paper: "a4",
+    margin: (top: 39.278mm, left: 25.4mm, right: 25.585mm, bottom: 25.4mm),
+    header: page-header(report),
+    header-ascent: 39.278mm - header-bottom,
+    footer: page-footer,
+    footer-descent: 12mm,
+  )
+  body
+}
+
+#let balance-labels = (
+  "嚴重失衡",
+  "中度失衡",
+  "輕度失衡",
+  "大致平衡",
+  "高度平衡",
+)
+#let balance-english = (
+  "Severe Imbalance",
+  "Moderate Imbalance",
+  "Mild Imbalance",
+  "Generally Balanced",
+  "Well Balanced",
+)
+#let balance-colors = (
+  black,
+  rgb("cc0000"),
+  rgb("e69138"),
+  rgb("6aa84f"),
+  rgb("3c78d8"),
+)
+#let result-labels = ("嚴重過少", "輕微過少", "平衡", "輕微過多", "嚴重過多")
+#let result-colors = (
+  rgb("8562ea"),
+  rgb("76b9f0"),
+  rgb("67902c"),
+  rgb("b83143"),
+  rgb("736661"),
+)
+// Keep the marker and the bordered scale in one layout, with a fixed small gap.
+#let balance-slider(rating) = table(
+  columns: (1fr,) * 5,
+  rows: (auto, 18.5mm),
+  row-gutter: 0.5mm,
+  stroke: (x, y) => if y == 1 { black + 0.75pt },
+  fill: (x, y) => if y == 1 { balance-colors.at(x) },
+  inset: (x, y) => if y == 1 { (x: 1mm, y: 2mm) } else { 0pt },
+  align: center + horizon,
+  ..range(5).map(i => if rating == i + 1 {
+    result-arrow(size: 5mm)
+  } else {
+    []
+  }),
+  ..range(5).map(i => text(size: 12pt, fill: white, weight: 600)[
+    #balance-labels.at(i) \ #text(size: 11pt, balance-english.at(i))
+  ]),
+)

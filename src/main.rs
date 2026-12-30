@@ -16,7 +16,8 @@ use tokio::sync::oneshot;
 use crate::{
     product::Product,
     products::{
-        gleneagles::Gleneagles, hkezc::Hkezc, hkezc_leaky_gut::HkezcLeakyGut, platinum::Platinum,
+        gleneagles::Gleneagles, hkezc::Hkezc, hkezc_leaky_gut::HkezcLeakyGut, hkezc_qp2::HkezcQp2,
+        platinum::Platinum,
     },
     utils::{Lang, sample_id_from_input_json_path, templates},
 };
@@ -118,6 +119,11 @@ fn on_generate(app: AppWindow, inputs: ModelRc<Input>, template_index: i32) {
                 }
                 .deliverables(),
                 "HKEZC_Leaky_Gut_CN" => HkezcLeakyGut {
+                    input_json,
+                    template_display_name,
+                }
+                .deliverables(),
+                "HKEZC_qP2_CN" => HkezcQp2 {
                     input_json,
                     template_display_name,
                 }

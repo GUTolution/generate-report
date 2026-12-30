@@ -22,27 +22,17 @@
 )
 
 #let integrated-analysis(report) = page[
-  #part-title([第二部分：檢測結果及分析（共三部分）], compact: true)
-  #title-bar(
-    [2.1 腸道微生態平衡分析結果],
-    [Gut Microbiota Analysis],
-    height: 13.229mm,
-    gap: 2.2mm,
-    size: 12pt,
-  )
+  #heading(level: 1)[檢測結果及分析]
+  #heading(
+    level: 2,
+  )[腸道微生態平衡分析結果 \ Gut Microbiota Analysis] <gut-microbiota-analysis>
   #balance-slider(report.gut_microbiota_analysis_rating)
   #v(0pt)
   #text(
     size: 8pt,
   )[\*參考範圍按年齡及檢測平台設定；不同實驗室之參考值不可直接互相比較。 / Reference ranges are age- and platform-specific and are not interchangeable between laboratories.]
   #v(5.4mm)
-  #title-bar(
-    [2.2 檢測結果],
-    [Test Results],
-    height: 14.023mm,
-    size: 12pt,
-    pale: true,
-  )
+  #heading(level: 2)[檢測結果 \ Test Results]
   #text(
     size: 10pt,
     weight: 600,
@@ -59,7 +49,7 @@
   #table(
     columns: (60%, 40%), align: horizon, stroke: none, inset: (
       x: 0pt,
-      y: 3.15mm,
+      y: 3mm,
     ),
     ..report
       .harmful_bacteria
@@ -75,7 +65,7 @@
   #table(
     columns: (60%, 40%), align: horizon, stroke: none, inset: (
       x: 0pt,
-      y: 3.15mm,
+      y: 3mm,
     ),
     ..report
       .probiotics

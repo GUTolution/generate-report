@@ -3,16 +3,15 @@
 #let references(report) = {
   set text(
     size: 10.5pt,
-    fill: rgb("76a5af"),
+    fill: primary.lighten(25%),
     top-edge: 0.8em,
     bottom-edge: 0.2em,
   )
   set par(leading: 3.675pt, spacing: 5.3mm)
   show link: underline
-  pagebreak(weak: true)
   page[
-    #part-title([第三部分：參考文獻及聲明（共三部分）], compact: true)
-    #title-bar([文獻], [References])
+    #heading(level: 1)[參考文獻及聲明]
+    #heading(level: 2, numbering: none)[文獻 \ References]
 
     Abrahamsson, T. R., Jakobsson, T., Böttcher, M. F., Fredrikson, M., Jenmalm, M. C., Björkstén, B., & Oldaeus, G. (2007). Probiotics in prevention of IgE-associated eczema: A double-blind, randomized, placebo-controlled trial. Journal of Allergy and Clinical Immunology, 119(5), 1174–1180. #link("https://doi.org/10.1016/j.jaci.2007.01.007")
 
@@ -34,8 +33,7 @@
 
     Husein-ElAhmed, H., & Steinhoff, M. (2023). Effects of probiotic supplementation in adult with atopic dermatitis: A systematic review with meta-analysis. Clinical and Experimental Dermatology, 49(1), 46–52. #link("https://doi.org/10.1093/ced/llad318")
 
-  ]
-  page[
+    #pagebreak()
     Kim, J., Kim, B. E., Berdyshev, E., Bronova, I., Bin, L., Bae, J., Kim, S., Kim, H.-Y., Lee, U. H., Kim, M. S., Jung, M., Kim, H., Lee, J., Hall, C. F., Hui-Beckman, J., Chang, Y., Bronoff, A. S., Hwang, D., Lee, H.-Y., ... Leung, D. Y. M. (2023). Staphylococcus aureus causes aberrant epidermal lipid composition and skin barrier dysfunction. Allergy, 78(5), 1292–1306. #link("https://doi.org/10.1111/all.15640")
 
     Miraglia Del Giudice, M., Indolfi, C., Capasso, M., Maiello, N., Decimo, F., & Ciprandi, G. (2017). Bifidobacterium mixture (B. longum BB536, B. infantis M-63, B. breve M-16V) treatment in children with seasonal allergic rhinitis and intermittent asthma. Italian Journal of Pediatrics, 43(1), Article 25. #link("https://doi.org/10.1186/s13052-017-0340-5")

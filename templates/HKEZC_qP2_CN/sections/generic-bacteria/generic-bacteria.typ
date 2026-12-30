@@ -1,5 +1,18 @@
 #import "../../lib.typ": *
-#import "../integrated-analysis/results.typ": organism-result
+// Match interpretation copy by scientific name; derive display IDs from array order.
+#let organism-result(report, name) = {
+  let group = if report.harmful_bacteria.any(entry => entry.name == name) {
+    "harmful_bacteria"
+  } else {
+    "probiotics"
+  }
+  let entries = report.at(group)
+  let index = entries.position(entry => entry.name == name)
+  assert(index != none, message: "Missing report organism: " + name)
+  let prefix = if group == "harmful_bacteria" { "HM" } else { "P" }
+  (id: prefix + str(index + 1), rating: entries.at(index).relative_abundance)
+}
+
 
 #let organism-title(id, zh, en, rating: none) = text(
   size: 11pt,
@@ -14,7 +27,7 @@
 )[
   #block(
     width: 100%,
-    fill: rgb("d0e0e3"),
+    fill: table-heading,
     stroke: black + 0.75pt,
     height: 11.642mm,
     inset: (x: 2mm, y: 0pt),
@@ -40,16 +53,6 @@
     )
   })
 ]
-
-#let sources-row(body) = table(
-  columns: (27%, 73%),
-  stroke: black + 0.75pt,
-  inset: 2mm,
-  text(
-    size: 10pt,
-  )[#set text(top-edge: 0.8em, bottom-edge: 0.2em); #set par(leading: 1.5pt); 常見來源與相關因素 \ Common Sources and Associated Factors],
-  body,
-)
 
 #let harmful-card(
   report,

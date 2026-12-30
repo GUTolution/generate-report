@@ -1,12 +1,18 @@
 #import "../../lib.typ": *
 
-#let disclaimer(report) = page(margin: (
-  top: 44.27mm,
-  left: 25.4mm,
-  right: 25.585mm,
-  bottom: 25.4mm,
-))[
-  #title-bar([免責聲明、風險及檢測限制], [Disclaimer, Risks, and Limitations])
+#let disclaimer(report) = page(
+  margin: (
+    top: 44.27mm,
+    left: 25.4mm,
+    right: 25.585mm,
+    bottom: 25.4mm,
+  ),
+  header-ascent: 44.27mm - header-bottom,
+)[
+  #heading(
+    level: 2,
+    numbering: none,
+  )[免責聲明、風險及檢測限制 \ Disclaimer, Risks, and Limitations]
   #set text(size: 8pt, fill: primary, top-edge: 0.8em, bottom-edge: 0.2em)
   #set par(leading: 4.18pt, spacing: 0pt)
   #set list(marker: ([•], [◦]), indent: 6mm, body-indent: 2mm, spacing: 4mm)
@@ -14,10 +20,12 @@
     set list(indent: 10mm, spacing: 1mm)
     it
   }
-
-  #block(above: 3mm, below: 4mm)[
-    1. 免責聲明與重要說明｜Disclaimer & Important Notes
+  #show heading.where(level: 3): it => block(above: 3mm, below: 4mm)[
+    #counter(heading).display(it.numbering) #it.body
   ]
+  #set heading(numbering: (..numbers) => str(numbers.pos().last()) + ".")
+
+  #heading(level: 3)[免責聲明與重要說明｜Disclaimer & Important Notes]
 
   - 非醫療診斷用途： 本檢測旨在提供腸道健康資訊以作參考及優化之用，無意用於診斷、治療、治癒或預防任何疾病或病症（包括感染、濕疹或過敏疾病），亦不能取代持證醫護人員的專業醫療建議。本計劃未經美國食品藥物管理局（FDA）評估，我們不對其針對任何特定病症的安全性或有效性作出聲稱。
     - Non-Medical Purpose: This test is intended to provide informational insights to support and optimize gut health. They are not intended to diagnose, treat, cure, or prevent any disease or medical condition (including infections, eczema, or allergic diseases), and do not substitute for professional medical advice from a licensed healthcare provider. The program has not been evaluated by the Food and Drug Administration (FDA), and no claims are made regarding its safety or efficacy for any specific medical condition.
@@ -29,7 +37,7 @@
     - Medical Consultation: Please consult your healthcare provider before starting any supplement or health program if you have pre-existing medical conditions. Do not alter your current diet, medication, or medical treatment plan solely based on this report without consulting a qualified healthcare professional.
 
 
-  #block(above: 3mm, below: 4mm)[2. 檢測風險｜Risks]
+  #heading(level: 3)[檢測風險｜Risks]
 
   - 實驗室操作與技術風險： IMU-Blot 合作化驗所設有標準化的樣本處理及質控程序，但操作性或技術性誤差仍有可能發生（包括但不限於樣本或 DNA 受污染、標記錯誤，或因不可控因素導致未能取得特定菌種的可解釋結果）。遇此情況，實驗室可能會進行覆檢，或要求您提供第二個樣本以完成檢測。
     - Laboratory & Technical Risks: While the laboratory (IMU-Blot) maintains standardized procedures and quality controls, operational or technical errors may still occur (including, but not limited to, sample or DNA contamination, mislabeling, or failure to obtain interpretable results for specific targets due to circumstances beyond control). In such cases, the laboratory may retest the sample or request a second sample to complete the analysis.
@@ -38,7 +46,7 @@
     - False Positives & False Negatives: As with all laboratory tests, there is a risk of false-positive results (reporting a target as present when it is absent) or false-negative results (reporting a target as absent when it is present). Further clinical testing may be warranted to verify any results.
 
 
-  #block(above: 3mm, below: 4mm)[3. 檢測限制｜Limitations]
+  #heading(level: 3)[檢測限制｜Limitations]
 
   - 科學研究與個體差異： 腸道微生態學仍處於持續發展與積極研究的階段，未來的科學發現可能會改變現有對菌群與健康關聯的理解。此外，報告所引用的科學研究，其受試者的年齡、健康狀況及所用菌株可能與您存在差異，因此研究結果及相關建議未必完全適用於每位受測者。
     - Scientific & Individual Variability: Gut microbiome science is an actively evolving field, and future research may alter current interpretations of how gut microbes relate to diet and health. Furthermore, participants in the cited scientific studies may differ from you in age, health status, and specific strains used; thus, study outcomes and recommendations may not apply equally to every individual.
